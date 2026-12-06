@@ -41,7 +41,7 @@
     "metric": { "value": "14/14", "label": "sandbox escapes blocked" },
     "tags": ["Python", "asyncio", "Swift", "faster-whisper"],
     "repo": null,
-    "repoNote": "Private code · write-up only",
+    "repoNote": "Code is private",
     "image": null
   },
   {

@@ -4,6 +4,7 @@ import SignalCanvas from "../components/SignalCanvas.astro";
 import type { MarkdownHeading } from "astro";
 import type { CollectionEntry } from "astro:content";
 import { existsSync } from "node:fs";
+import { projects } from "../data";
 import { join } from "node:path";
 
 interface Props {
@@ -14,6 +15,10 @@ interface Props {
 const { entry, headings, next } = Astro.props;
 const d = entry.data;
 const toc = headings.filter((h) => h.depth === 2);
+/* The other flagship projects, for when there is no next case study. */
+const others = projects
+  .filter((p) => (p.tier === "large" || p.tier === "small") && p.id !== entry.id)
+  .map((p) => ({ title: p.title, meta: `${p.when} · ${p.area}`, href: `/#p-${p.id}` }));
 /* Share card from scripts/og-image.mjs; falls back to the home card until one is rendered. */
 const ogCard = existsSync(join(process.cwd(), "public/assets/og", `${entry.id}.jpg`)) ? `/assets/og/${entry.id}.jpg` : undefined;
 ---
@@ -81,11 +86,15 @@ const ogCard = existsSync(join(process.cwd(), "public/assets/og", `${entry.id}.j
 
     <footer class="end wrap">
       <div class="end-in panel ticks">
-        <p class="mono end-h">{next ? "next case study" : "more case studies"}</p>
+        <p class="mono end-h">{next ? "next case study" : "more work"}</p>
         {next ? (
           <a class="display next" href={`/work/${next.id}`}>{next.title} <span class="arrow">→</span></a>
         ) : (
-          <p class="display next soon">The computer-use agent, voice agent, Polar Pods, AWS and Knative write-ups are in progress.</p>
+          <ul class="others">
+            {others.map((p) => (
+              <li><a href={p.href}><span class="display">{p.title}</span><span class="mono o-meta">{p.meta}</span></a></li>
+            ))}
+          </ul>
         )}
         <div class="end-actions">
           <a class="btn" href="/#work" data-magnetic>← Back to all work</a>
@@ -163,7 +172,13 @@ const ogCard = existsSync(join(process.cwd(), "public/assets/og", `${entry.id}.j
   .end-in { display: grid; gap: 18px; padding: clamp(24px, 4vw, 48px); background: color-mix(in oklab, var(--surface) 90%, transparent); backdrop-filter: blur(10px); }
   .end-h { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
   .next { font-size: var(--step-3); line-height: 1.1; }
-  .next.soon { font-size: var(--step-2); color: var(--muted); max-width: 30ch; }
+  .others { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .others li { border-bottom: 1px solid var(--line); }
+  .others a { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; padding: 14px 4px; transition: padding 0.3s var(--ease-out), color 0.2s; }
+  .others a:hover { padding-left: 12px; color: var(--accent); }
+  .others .display { font-size: var(--step-2); line-height: 1.15; }
+  .o-meta { flex: none; font-size: 0.75rem; color: var(--faint); }
+  @media (max-width: 640px) { .others a { flex-direction: column; gap: 4px; } }
   a.next:hover { color: var(--accent); }
   .end-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
 
