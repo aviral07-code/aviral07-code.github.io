@@ -1,0 +1,91 @@
+---
+import { profile } from "../../data";
+const chapters = ["Patiala", "Panchkula", "Lexington", "The thread"];
+---
+
+<section class="section about" id="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <header class="section-head" data-reveal>
+      <p class="eyebrow"><span class="idx">07</span> about</p>
+      <h2 id="about-title">Hardware first, <em class="grad-text">then models.</em></h2>
+    </header>
+
+    <div class="grid">
+      <figure class="photo" data-reveal data-tilt="3">
+        <span class="frame ticks">
+          <img src="/assets/profile.webp" alt="Portrait of Aviral Garg" width="900" height="1001" loading="lazy" decoding="async" />
+        </span>
+        <figcaption class="mono">
+          <span>{profile.name}</span>
+          <span>{profile.locationShort} · <span data-clock></span> ET</span>
+        </figcaption>
+      </figure>
+
+      <div class="story">
+        <ol class="arc">
+          {profile.about.map((para, i) => (
+            <li data-reveal style={`--d:${i}`}>
+              <p class="mono ch"><span>0{i + 1}</span>{chapters[i]}</p>
+              <p class={i === profile.about.length - 1 ? "p display thread" : "p"}>{para}</p>
+            </li>
+          ))}
+        </ol>
+
+        <div class="edu" data-reveal>
+          {profile.education.map((e) => (
+            <div class="school">
+              <img src={e.logo} alt="" width="44" height="44" loading="lazy" decoding="async" />
+              <div>
+                <p class="deg">{e.degree}</p>
+                <p class="mono sch">{e.school} · {e.years}</p>
+                <p class="mono note">{e.note}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div class="outside" data-reveal>
+          <p class="mono o-h">off the clock</p>
+          <ul class="tags">{profile.interests.map((x) => <li class="tag">{x}</li>)}</ul>
+          <p class="mono o-h">languages</p>
+          <ul class="tags">{profile.languages.map((x) => <li class="tag">{x}</li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-head h2 em { font-style: italic; }
+  .grid { display: grid; grid-template-columns: minmax(240px, 0.8fr) minmax(0, 1.4fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+  .photo { position: sticky; top: calc(var(--nav-h) + 28px); margin: 0; display: grid; gap: 12px; transition: transform 0.5s var(--ease-out); }
+  .frame { position: relative; display: block; padding: 10px; border: 1px solid var(--line); border-radius: var(--r-lg); background: color-mix(in oklab, var(--surface) 70%, transparent); }
+  .frame img { display: block; width: 100%; height: auto; aspect-ratio: 900 / 1001; object-fit: cover; border-radius: 12px; filter: saturate(0.92) contrast(1.02); }
+  .frame::before, .frame::after { border-color: var(--accent); }
+  .photo figcaption { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--faint); padding: 0 4px; }
+
+  .arc { list-style: none; display: grid; gap: 30px; position: relative; padding-left: 26px; border-left: 1px solid var(--line); }
+  .arc li { position: relative; display: grid; gap: 8px; }
+  .arc li::before { content: ""; position: absolute; left: -31px; top: 4px; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); border: 1px solid var(--accent); }
+  .ch { display: flex; gap: 10px; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .ch span { color: var(--accent); }
+  .p { color: var(--muted); font-size: 1.04rem; max-width: 62ch; }
+  .thread { color: var(--text); font-size: var(--step-2); line-height: 1.2; font-style: italic; }
+
+  .edu { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 44px; }
+  .school { display: grid; grid-template-columns: 44px 1fr; gap: 14px; padding: 16px; border: 1px solid var(--line); border-radius: var(--r-md); background: color-mix(in oklab, var(--surface) 75%, transparent); }
+  .school img { width: 44px; height: 44px; object-fit: contain; }
+  .deg { font-weight: 600; font-size: 0.96rem; line-height: 1.3; }
+  .sch { font-size: 0.72rem; color: var(--muted); margin-top: 4px; }
+  .note { font-size: 0.68rem; color: var(--faint); margin-top: 4px; }
+
+  .outside { margin-top: 32px; display: grid; gap: 10px; }
+  .o-h { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
+  .o-h:not(:first-child) { margin-top: 8px; }
+
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr; }
+    .photo { position: relative; top: 0; max-width: 340px; }
+    .edu { grid-template-columns: 1fr; }
+  }
+</style>

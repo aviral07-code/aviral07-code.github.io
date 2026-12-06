@@ -4,6 +4,13 @@ import SignalCanvas from "../components/SignalCanvas.astro";
 import Hero from "../components/home/Hero.astro";
 import ProofBar from "../components/home/ProofBar.astro";
 import Pillars from "../components/home/Pillars.astro";
+import Work from "../components/home/Work.astro";
+import Principles from "../components/home/Principles.astro";
+import Experience from "../components/home/Experience.astro";
+import Skills from "../components/home/Skills.astro";
+import Certificate from "../components/home/Certificate.astro";
+import About from "../components/home/About.astro";
+import Contact from "../components/home/Contact.astro";
 import { getCollection } from "astro:content";
 
 const built = (await getCollection("work")).map((e) => e.id);
@@ -17,6 +24,11 @@ const built = (await getCollection("work")).map((e) => e.id);
   <Hero />
   <ProofBar built={built} />
   <Pillars built={built} />
-  <section id="work" data-signal="dim" style="min-height:120vh"></section>
-  <section id="contact" data-signal="monogram" style="min-height:100vh"></section>
+  <Work built={built} />
+  <Principles />
+  <Experience />
+  <Skills built={built} />
+  <Certificate />
+  <About />
+  <Contact />
 </Base>

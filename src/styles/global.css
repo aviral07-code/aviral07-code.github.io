@@ -189,7 +189,7 @@ body::after {
   padding-inline: var(--gutter);
 }
 
-.section { position: relative; padding-block: clamp(88px, 12vw, 160px); }
+.section { position: relative; padding-block: clamp(72px, 9vw, 120px); }
 
 .read { max-width: var(--read); }
 

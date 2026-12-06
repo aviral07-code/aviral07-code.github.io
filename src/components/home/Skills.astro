@@ -1,0 +1,198 @@
+---
+import { skills, resolveEvidence } from "../../data";
+interface Props { built: string[] }
+const builtSet = new Set(Astro.props.built);
+const meter = { core: 3, working: 2, familiar: 1 } as const;
+
+const groups = skills.groups.map((g, gi) => ({
+  ...g,
+  shown: g.skills
+    .filter((s) => s.level !== "familiar")
+    .map((s, si) => ({
+      ...s,
+      key: `s${gi}-${si}`,
+      evidence: s.evidence.map((id) => resolveEvidence(id, builtSet)).filter((e) => e !== null),
+    })),
+}));
+const familiar = skills.groups.flatMap((g) => g.skills.filter((s) => s.level === "familiar"));
+const first = groups[0].shown[0];
+const kindLabel = { project: "project", role: "job", certificate: "certificate", site: "site" } as const;
+---
+
+<section class="section skills" id="skills" aria-labelledby="skills-title">
+  <div class="wrap">
+    <header class="section-head" data-reveal>
+      <p class="eyebrow"><span class="idx">05</span> skills, with evidence</p>
+      <h2 id="skills-title">Every skill points to <em class="grad-text">where I used it.</em></h2>
+      <p class="lead">No percentage bars. Pick a skill to see the project or job behind it.</p>
+    </header>
+
+    <div class="console" data-skills>
+      <div class="board" data-reveal>
+        <p class="legend mono">
+          <span><i class="m" data-l="3"><b></b><b></b><b></b></i>{skills.levels.core}</span>
+          <span><i class="m" data-l="2"><b></b><b></b><b></b></i>{skills.levels.working}</span>
+        </p>
+        {groups.map((g) => (
+          <div class="group">
+            <h3 class="mono gname">{g.name}</h3>
+            <ul class="chips" role="list">
+              {g.shown.map((s) => (
+                <li>
+                  <button
+                    class="chip"
+                    type="button"
+                    data-skill={s.key}
+                    aria-controls="skill-panel"
+                    aria-pressed={s.key === first.key ? "true" : "false"}
+                  >
+                    <i class="m" data-l={meter[s.level as keyof typeof meter]} aria-hidden="true"><b></b><b></b><b></b></i>
+                    <span>{s.name}</span>
+                    <span class="sr-only">, {s.level}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <aside class="panel ticks ev" id="skill-panel" aria-live="polite" data-reveal>
+        <p class="mono ev-h">evidence</p>
+        {groups.flatMap((g) => g.shown).map((s) => (
+          <div class="ev-item" data-for={s.key} hidden={s.key !== first.key}>
+            <p class="ev-level mono"><i class="m" data-l={meter[s.level as keyof typeof meter]} aria-hidden="true"><b></b><b></b><b></b></i>{s.level}</p>
+            <h3 class="display ev-name">{s.name}</h3>
+            {s.note && <p class="ev-note">{s.note}</p>}
+            <ul class="ev-list">
+              {s.evidence.map((e) => (
+                <li>
+                  {e.href ? (
+                    <a href={e.href} {...(e.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}>
+                      <span class="k mono">{kindLabel[e.kind]}</span>
+                      <span class="l">{e.label}</span>
+                      <span class="d mono">{e.detail}</span>
+                      <span class="go" aria-hidden="true">{e.href.startsWith("http") ? "↗" : "→"}</span>
+                    </a>
+                  ) : (
+                    <span class="row"><span class="k mono">{kindLabel[e.kind]}</span><span class="l">{e.label}</span><span class="d mono">{e.detail}</span></span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </aside>
+    </div>
+
+    {familiar.length > 0 && (
+      <p class="familiar mono" data-reveal>
+        <span class="label">familiar · course or certificate only</span>
+        {familiar.map((s) => s.name).join(" · ")}
+      </p>
+    )}
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-skills]").forEach((root) => {
+    const chips = root.querySelectorAll<HTMLButtonElement>(".chip");
+    const items = root.querySelectorAll<HTMLElement>(".ev-item");
+    const panel = root.querySelector<HTMLElement>("#skill-panel")!;
+    const narrow = matchMedia("(max-width: 900px)");
+    /* On phones the evidence opens right under the group you tapped, not at the end of a long list. */
+    const place = (chip?: HTMLElement | null) => {
+      if (narrow.matches) {
+        const group = (chip ?? root.querySelector<HTMLElement>('.chip[aria-pressed="true"]'))?.closest(".group");
+        group?.append(panel);
+      } else if (panel.parentElement !== root) {
+        root.append(panel);
+      }
+    };
+    place();
+    narrow.addEventListener("change", () => place());
+    const select = (key: string) => {
+      chips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.skill === key)));
+      items.forEach((it) => {
+        const on = it.dataset.for === key;
+        it.hidden = !on;
+        if (on) { it.classList.remove("flash"); void it.offsetWidth; it.classList.add("flash"); }
+      });
+    };
+    chips.forEach((c) => {
+      c.addEventListener("click", () => {
+        select(c.dataset.skill!);
+        if (narrow.matches) {
+          place(c);
+          panel.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
+        }
+      });
+      c.addEventListener("pointerenter", (e) => { if ((e as PointerEvent).pointerType === "mouse") select(c.dataset.skill!); });
+    });
+  });
+</script>
+
+<style>
+  .section-head h2 em { font-style: italic; }
+  .console { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); gap: 28px; align-items: start; }
+  .board { display: grid; gap: 26px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 0.72rem; color: var(--faint); }
+  .legend span { display: inline-flex; gap: 8px; align-items: center; }
+  .gname { font-size: 0.72rem; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 38px;
+    padding: 0 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--surface) 80%, transparent);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: border-color 0.25s, background-color 0.25s, transform 0.25s var(--ease-out);
+  }
+  .chip:hover { border-color: var(--line-strong); transform: translateY(-1px); }
+  .chip[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in oklab, var(--accent) 12%, var(--surface)); }
+
+  /* three-segment level meter */
+  .m { display: inline-grid; grid-template-columns: repeat(3, 4px); gap: 2px; align-items: end; height: 12px; }
+  .m b { display: block; width: 4px; border-radius: 1px; background: var(--line-strong); }
+  .m b:nth-child(1) { height: 5px; } .m b:nth-child(2) { height: 8px; } .m b:nth-child(3) { height: 12px; }
+  .m[data-l="1"] b:nth-child(-n + 1), .m[data-l="2"] b:nth-child(-n + 2), .m[data-l="3"] b { background: var(--accent); }
+
+  .ev { position: sticky; top: calc(var(--nav-h) + 24px); padding: 26px; min-height: 300px; background: color-mix(in oklab, var(--surface) 88%, transparent); backdrop-filter: blur(10px); }
+  .ev-h { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); margin-bottom: 18px; }
+  .ev-item { display: grid; gap: 12px; }
+  .ev-item.flash { animation: evin 0.45s var(--ease-out); }
+  @keyframes evin { from { opacity: 0; transform: translateY(6px); } }
+  .ev-level { display: inline-flex; gap: 8px; align-items: center; font-size: 0.72rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; }
+  .ev-name { font-size: var(--step-2); }
+  .ev-note { color: var(--muted); font-size: 0.92rem; }
+  .ev-list { list-style: none; display: grid; gap: 8px; margin-top: 4px; }
+  .ev-list a, .ev-list .row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-sm);
+    background: color-mix(in oklab, var(--bg) 40%, transparent);
+    transition: border-color 0.25s, transform 0.3s var(--ease-out);
+  }
+  .ev-list a:hover { border-color: var(--accent); transform: translateX(3px); }
+  .k { grid-column: 1; font-size: 0.64rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--faint); }
+  .l { grid-column: 1; font-size: 0.95rem; }
+  .d { grid-column: 1; font-size: 0.7rem; color: var(--faint); }
+  .go { grid-column: 2; grid-row: 1 / 4; align-self: center; color: var(--accent); }
+
+  .familiar { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; font-size: 0.76rem; color: var(--muted); }
+
+  @media (max-width: 900px) {
+    .console { grid-template-columns: 1fr; }
+    .ev { position: relative; top: 0; min-height: 0; margin-top: 12px; }
+  }
+</style>

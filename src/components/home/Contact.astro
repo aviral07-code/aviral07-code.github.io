@@ -1,0 +1,145 @@
+---
+import { profile } from "../../data";
+---
+
+<section class="section contact" id="contact" data-signal="monogram" aria-labelledby="contact-title">
+  <div class="wrap">
+    <div class="col">
+      <header data-reveal>
+        <p class="eyebrow"><span class="idx">08</span> contact</p>
+        <h2 id="contact-title" class="display big">Let's <em class="grad-text">talk.</em></h2>
+        <p class="lead">The fastest way to reach me is email or LinkedIn. I'm open to AI, ML and software engineering roles across the U.S., on-site, hybrid or remote.</p>
+      </header>
+
+      <div class="mail panel ticks" data-reveal>
+        <a class="addr" href={`mailto:${profile.email}`} data-goatcounter-click="email-contact">{profile.email}</a>
+        <button class="btn sm" type="button" data-copy={profile.email} data-goatcounter-click="email-copy" aria-label={`Copy ${profile.email}`}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+          Copy
+        </button>
+      </div>
+
+      <ul class="links" data-reveal>
+        <li><a class="btn" href={profile.linkedin} target="_blank" rel="noopener" data-magnetic data-goatcounter-click="linkedin-contact">LinkedIn <span class="arrow">↗</span></a></li>
+        <li><a class="btn" href={profile.github} target="_blank" rel="noopener" data-magnetic data-goatcounter-click="github-contact">GitHub <span class="arrow">↗</span></a></li>
+        <li><a class="btn" href={profile.resume} target="_blank" rel="noopener" data-magnetic data-goatcounter-click="resume-contact">Resume PDF <span class="arrow">↓</span></a></li>
+      </ul>
+
+      <p class="auth" data-reveal><span class="label verified">work authorization</span>{profile.workAuth}</p>
+
+      <form class="form panel" action={profile.formspree} method="POST" data-contact-form data-email={profile.email} data-reveal novalidate>
+        <p class="mono f-h">or leave a message</p>
+        <div class="row">
+          <label class="field">
+            <span class="mono">name</span>
+            <input name="name" type="text" autocomplete="name" required maxlength="120" />
+          </label>
+          <label class="field">
+            <span class="mono">email</span>
+            <input name="email" type="email" autocomplete="email" required maxlength="200" />
+          </label>
+        </div>
+        <label class="field">
+          <span class="mono">message</span>
+          <textarea name="message" rows="5" required maxlength="4000"></textarea>
+        </label>
+        <input type="hidden" name="_subject" value="Portfolio message" />
+        <label class="hp" aria-hidden="true">Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label>
+        <div class="send">
+          <button class="btn primary" type="submit" data-magnetic="0.2">
+            <span class="txt">Send message</span> <span class="arrow">→</span>
+          </button>
+          <p class="mono status" data-form-status role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { toast } from "../../scripts/ui";
+  const form = document.querySelector<HTMLFormElement>("[data-contact-form]");
+  if (form) {
+    const status = form.querySelector<HTMLElement>("[data-form-status]")!;
+    const btn = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+    const label = btn.querySelector<HTMLElement>(".txt")!;
+    const mailFallback = (data: FormData) =>
+      `mailto:${form.dataset.email ?? ""}?subject=${encodeURIComponent("Portfolio message")}&body=${encodeURIComponent(`${data.get("message") ?? ""}\n\n— ${data.get("name") ?? ""} (${data.get("email") ?? ""})`)}`;
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const invalid = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("[required]")].find((f) => !f.checkValidity());
+      if (invalid) {
+        invalid.closest(".field")?.classList.add("bad");
+        invalid.focus();
+        status.textContent = invalid.type === "email" ? "That email doesn't look right." : "Please fill in every field.";
+        return;
+      }
+      const data = new FormData(form);
+      btn.disabled = true;
+      label.textContent = "Sending…";
+      status.textContent = "";
+      try {
+        const res = await fetch(form.action, { method: "POST", body: data, headers: { Accept: "application/json" } });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        label.textContent = "Sent ✓";
+        status.textContent = "Thanks. I'll reply from my email.";
+        toast("Message sent");
+      } catch {
+        label.textContent = "Send message";
+        status.innerHTML = "";
+        const a = document.createElement("a");
+        a.href = mailFallback(data);
+        a.className = "text-link";
+        a.textContent = "open it in your email app instead";
+        status.append("That didn't go through. ", a, ".");
+      } finally {
+        btn.disabled = false;
+        setTimeout(() => (label.textContent = "Send message"), 4000);
+      }
+    });
+    form.addEventListener("input", (e) => (e.target as HTMLElement).closest(".field")?.classList.remove("bad"));
+  }
+</script>
+
+<style>
+  .contact { min-height: 100vh; padding-bottom: clamp(100px, 12vw, 160px); }
+  .col { max-width: 620px; display: grid; gap: 26px; }
+  .big { font-size: var(--step-5); line-height: 0.95; letter-spacing: -0.03em; margin: 10px 0 18px; }
+  .big em { font-style: italic; }
+
+  .mail { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 20px; background: color-mix(in oklab, var(--surface) 88%, transparent); backdrop-filter: blur(10px); }
+  .addr { font-family: var(--font-mono); font-size: clamp(1rem, 0.9rem + 0.6vw, 1.3rem); letter-spacing: -0.01em; overflow-wrap: anywhere; }
+  .addr:hover { color: var(--accent); }
+  .btn.sm { min-height: 40px; padding: 0 16px; font-size: 0.82rem; }
+
+  .links { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+  .auth { display: grid; gap: 10px; justify-items: start; color: var(--muted); font-size: 0.95rem; }
+
+  .form { display: grid; gap: 16px; padding: clamp(20px, 3vw, 30px); background: color-mix(in oklab, var(--surface) 90%, transparent); backdrop-filter: blur(12px); }
+  .f-h { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .field { display: grid; gap: 6px; }
+  .field span { font-size: 0.7rem; color: var(--muted); }
+  .field input, .field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-sm);
+    background: color-mix(in oklab, var(--bg) 60%, transparent);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.95rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .field textarea { resize: vertical; min-height: 120px; }
+  .field input:focus, .field textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 22%, transparent); }
+  .field:global(.bad) input, .field:global(.bad) textarea { border-color: var(--warn); }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .send { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+  .send .btn[disabled] { opacity: 0.7; cursor: progress; }
+  .status { font-size: 0.78rem; color: var(--muted); }
+
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+</style>

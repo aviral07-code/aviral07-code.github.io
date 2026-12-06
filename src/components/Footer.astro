@@ -19,9 +19,11 @@ const year = new Date(profile.lastUpdated).getFullYear();
 
     <div class="meta mono">
       <p>© {year} Aviral Garg · designed &amp; built by hand with Astro and WebGL2</p>
-      <p>
-        last updated <time datetime={profile.lastUpdated}>{formatDate(profile.lastUpdated)}</time> ·
-        <a class="link" href="https://github.com/aviral07-code/aviral07-code.github.io" target="_blank" rel="noopener">view source ↗</a> ·
+      <p class="meta-r">
+        <span>last updated <time datetime={profile.lastUpdated}>{formatDate(profile.lastUpdated)}</time></span>
+        <span aria-hidden="true">·</span>
+        <a class="link" href="https://github.com/aviral07-code/aviral07-code.github.io" target="_blank" rel="noopener">view source ↗</a>
+        <span aria-hidden="true">·</span>
         <button class="term-hint" data-term-open>press <kbd>`</kbd> for a terminal</button>
       </p>
     </div>
@@ -52,6 +54,7 @@ const year = new Date(profile.lastUpdated).getFullYear();
     color: var(--faint);
   }
   .meta a { color: var(--muted); }
+  .meta-r { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
   .term-hint {
     background: none;
     border: 0;

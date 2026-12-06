@@ -16,7 +16,7 @@ const PRESETS: Record<string, Preset> = {
   bars: { shape: SHAPE.bars, wide: L({ x: 0.44, scale: 0.9, noise: 0.02, spin: 0, tilt: 0.1, face: 1 }), narrow: L({ y: 0.42, scale: 0.56, alpha: 0.85, noise: 0.02, face: 1, tilt: 0.1 }) },
   pods: { shape: SHAPE.pods, wide: L({ x: 0.44, scale: 0.84, noise: 0.03, spin: 0.14, tilt: 0.58 }), narrow: L({ y: 0.42, scale: 0.56, alpha: 0.85, spin: 0.14, tilt: 0.58 }) },
   dim: { shape: SHAPE.noise, wide: L({ x: 0.0, scale: 1.7, alpha: 0.3, noise: 0.9, spin: 0.05, mouse: 0.4 }), narrow: L({ scale: 1.2, alpha: 0.22, noise: 0.9, spin: 0.05 }) },
-  monogram: { shape: SHAPE.monogram, wide: L({ x: 0.42, scale: 0.92, noise: 0.015, spin: 0, tilt: 0.04, face: 1, mouse: 0.8 }), narrow: L({ y: 0.36, scale: 0.6, alpha: 0.8, noise: 0.015, face: 1, tilt: 0.04 }) },
+  monogram: { shape: SHAPE.monogram, wide: L({ x: 0.42, scale: 0.92, alpha: 1.3, noise: 0.015, spin: 0, tilt: 0.04, face: 1, mouse: 0.8 }), narrow: L({ y: 0.36, scale: 0.6, alpha: 0.8, noise: 0.015, face: 1, tilt: 0.04 }) },
 };
 
 const VERT = /* glsl */ `#version 300 es

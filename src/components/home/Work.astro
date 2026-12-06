@@ -1,0 +1,200 @@
+---
+import { projects } from "../../data";
+import CardVisual from "./CardVisual.astro";
+interface Props { built: string[] }
+const { built } = Astro.props;
+
+const large = projects.filter((p) => p.tier === "large");
+const small = projects.filter((p) => p.tier === "small");
+const more = projects.filter((p) => p.tier === "more");
+const earlier = projects.filter((p) => p.tier === "earlier");
+const isBuilt = (id: string) => built.includes(id);
+---
+
+<section class="section work" id="work" data-signal="dim" aria-labelledby="work-title">
+  <div class="wrap">
+    <header class="section-head" data-reveal>
+      <p class="eyebrow"><span class="idx">02</span> selected work</p>
+      <h2 id="work-title">Selected work, <em class="grad-text">measured.</em></h2>
+      <p class="lead">Six flagship projects, each with numbers I can defend, what went wrong, and what it still doesn't do.</p>
+    </header>
+
+    <div class="large">
+      {large.map((p, i) => (
+        <article class="lcard panel" id={`p-${p.id}`} data-reveal data-tilt="2.5" aria-labelledby={`t-${p.id}`}>
+          <span class="glare" aria-hidden="true"></span>
+          <div class="lbody">
+            <p class="meta mono"><span class="num">0{i + 1}</span>{p.when} · {p.area}</p>
+            <h3 id={`t-${p.id}`} class="display ltitle" style={isBuilt(p.id) ? `view-transition-name: vt-${p.id}` : undefined}>{p.title}</h3>
+            <p class="oneline">{p.oneLine}</p>
+            <ul class="readouts mono">
+              {p.proof.map((x) => <li>{x}</li>)}
+            </ul>
+            <ul class="tags">{p.tags.map((t) => <li class="tag">{t}</li>)}</ul>
+            <div class="actions">
+              {isBuilt(p.id) ? (
+                <a class="btn primary sm" href={`/work/${p.id}`} data-magnetic="0.2">Read the case study <span class="arrow">→</span></a>
+              ) : (
+                <span class="soon mono"><span class="label">case study in progress</span></span>
+              )}
+              {p.repo && (
+                <a class="text-link" href={p.repo} target="_blank" rel="noopener" data-goatcounter-click={`code-${p.id}`}>
+                  {p.repoNote ? `Code · ${p.repoNote.toLowerCase()}` : "Code"} <span class="arrow">↗</span>
+                </a>
+              )}
+              {!p.repo && p.repoNote && <span class="mono note">{p.repoNote}</span>}
+            </div>
+          </div>
+          <div class="lviz">
+            <CardVisual id={p.id} />
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="small">
+      {small.map((p, i) => (
+        <article class="scard panel" id={`p-${p.id}`} data-reveal style={`--d:${i}`} data-tilt="4" aria-labelledby={`t-${p.id}`}>
+          <span class="glare" aria-hidden="true"></span>
+          <p class="meta mono">{p.when} · {p.area}</p>
+          <p class="metric mono"><b>{p.metric?.value}</b><span>{p.metric?.label}</span></p>
+          <h3 id={`t-${p.id}`} class="display stitle" style={isBuilt(p.id) ? `view-transition-name: vt-${p.id}` : undefined}>{p.title}</h3>
+          <p class="oneline">{p.oneLine}</p>
+          <ul class="readouts mono">{p.proof.map((x) => <li>{x}</li>)}</ul>
+          <div class="actions">
+            {isBuilt(p.id) && <a class="text-link" href={`/work/${p.id}`}>Case study <span class="arrow">→</span></a>}
+            {p.repo && <a class="text-link" href={p.repo} target="_blank" rel="noopener" data-goatcounter-click={`code-${p.id}`}>Code <span class="arrow">↗</span></a>}
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="more" data-reveal>
+      <h3 class="mono more-h">more work</h3>
+      <ul class="rows">
+        {more.map((p) => {
+          const href = p.repo;
+          const Tag = href ? "a" : "div";
+          return (
+            <li id={`p-${p.id}`}>
+              <Tag class="row" {...(href ? { href, target: "_blank", rel: "noopener", "data-goatcounter-click": `code-${p.id}` } : {})}>
+                <span class="r-title">{p.title}</span>
+                <span class="r-line">{p.oneLine}</span>
+                <span class="r-meta mono">{p.area} · {p.when}</span>
+                <span class="r-go mono" aria-hidden="true">{href ? "code ↗" : p.repoNote ? p.repoNote.toLowerCase() : ""}</span>
+              </Tag>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+
+    <div class="earlier" data-reveal>
+      <h3 class="mono more-h">earlier · B.Tech, Thapar Institute</h3>
+      <div class="e-grid">
+        {earlier.map((p) => (
+          <article class="ecard" id={`p-${p.id}`}>
+            {p.image && <img src={p.image} alt={`Diagram of ${p.title}`} width="480" height="300" loading="lazy" decoding="async" />}
+            <div>
+              <h4 class="display">{p.title}</h4>
+              <p class="mono e-meta">{p.area} · {p.when}</p>
+              <p class="e-line">{p.oneLine}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .work { padding-top: clamp(96px, 11vw, 150px); }
+  .section-head h2 em { font-style: italic; }
+
+  .glare {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 0%), color-mix(in oklab, var(--accent) 9%, transparent), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .lcard:hover .glare, .scard:hover .glare { opacity: 1; }
+
+  .large { display: grid; gap: 22px; }
+  .lcard {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    overflow: hidden;
+    background: color-mix(in oklab, var(--surface) 86%, transparent);
+    backdrop-filter: blur(8px);
+    transition: transform 0.5s var(--ease-out), border-color 0.3s;
+    transform-style: preserve-3d;
+  }
+  .lcard:hover { border-color: var(--line-strong); }
+  .lbody { display: grid; align-content: start; gap: 16px; padding: clamp(24px, 3.2vw, 44px); }
+  .meta { display: flex; align-items: center; gap: 12px; font-size: 0.74rem; color: var(--faint); }
+  .meta .num { color: var(--accent); }
+  .ltitle { font-size: var(--step-3); letter-spacing: -0.02em; }
+  .oneline { color: var(--muted); font-size: 1.02rem; }
+  .readouts { list-style: none; display: grid; gap: 6px; font-size: 0.78rem; color: var(--text); }
+  .readouts li { display: flex; gap: 10px; }
+  .readouts li::before { content: "▸"; color: var(--accent); }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 6px; }
+  .btn.sm { min-height: 42px; padding: 0 18px; font-size: 0.82rem; }
+  .note { font-size: 0.74rem; color: var(--faint); }
+  .lviz { border-left: 1px solid var(--line); background: linear-gradient(160deg, color-mix(in oklab, var(--bg-raised) 70%, transparent), transparent); }
+
+  .small { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 22px; }
+  .scard {
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    padding: 26px;
+    background: color-mix(in oklab, var(--surface) 86%, transparent);
+    backdrop-filter: blur(8px);
+    transition: transform 0.5s var(--ease-out), border-color 0.3s;
+  }
+  .scard:hover { border-color: var(--line-strong); }
+  .metric { display: grid; gap: 2px; padding-bottom: 12px; border-bottom: 1px dashed var(--line); }
+  .metric b { font-size: 2.4rem; font-weight: 500; letter-spacing: -0.04em; line-height: 1; background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .metric span { font-size: 0.7rem; color: var(--faint); }
+  .stitle { font-size: var(--step-2); }
+  .scard .oneline { font-size: 0.95rem; }
+
+  .more, .earlier { margin-top: clamp(64px, 8vw, 96px); }
+  .more-h { font-size: 0.78rem; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+  .rows { list-style: none; border-top: 1px solid var(--line); }
+  .rows li { border-bottom: 1px solid var(--line); }
+  .row {
+    display: grid;
+    grid-template-columns: minmax(180px, 1.1fr) minmax(0, 2.2fr) minmax(150px, 0.9fr) 150px;
+    gap: 24px;
+    align-items: baseline;
+    padding: 18px 8px;
+    transition: background-color 0.25s, padding 0.35s var(--ease-out);
+  }
+  a.row:hover { background: color-mix(in oklab, var(--surface) 80%, transparent); padding-left: 16px; }
+  .r-title { font-family: var(--font-display); font-size: 1.3rem; line-height: 1.2; }
+  .r-line { color: var(--muted); font-size: 0.92rem; }
+  .r-meta { font-size: 0.72rem; color: var(--faint); }
+  .r-go { font-size: 0.72rem; color: var(--faint); text-align: right; }
+  a.row:hover .r-go { color: var(--accent); }
+
+  .e-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .ecard { display: grid; gap: 14px; padding: 14px; border: 1px solid var(--line); border-radius: var(--r-md); background: color-mix(in oklab, var(--surface) 70%, transparent); }
+  .ecard img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 8px; filter: saturate(0.85); }
+  .ecard h4 { font-size: 1.4rem; }
+  .e-meta { font-size: 0.7rem; color: var(--faint); margin: 4px 0 6px; }
+  .e-line { font-size: 0.9rem; color: var(--muted); }
+
+  @media (max-width: 1000px) {
+    .lcard { grid-template-columns: minmax(0, 1fr); }
+    .lviz { border-left: 0; border-top: 1px solid var(--line); }
+    .small { grid-template-columns: 1fr; }
+    .row { grid-template-columns: 1fr; gap: 6px; }
+    .r-go { text-align: left; }
+    .e-grid { grid-template-columns: 1fr; }
+  }
+</style>
