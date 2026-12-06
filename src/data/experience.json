@@ -1,0 +1,85 @@
+[
+  {
+    "id": "valerion",
+    "title": "Release of Information Specialist",
+    "org": "Valerion Health",
+    "unit": "Healthcare data processing",
+    "start": "2026-11",
+    "end": null,
+    "dates": "Nov 2026 – present",
+    "type": "Contract · remote",
+    "place": "Lexington, KY",
+    "summary": "Process medical-record requests for hospital clients under HIPAA and CMS rules: verify authorizations before any PHI is released, abstract records into structured fields to a 99.99% quality standard, and work a Jira queue end to end.",
+    "bullets": [
+      "Run the full release-of-information workflow in software: logging requests, processing, record retrieval and release.",
+      "Authenticate requesters and validate HIPAA authorizations before any protected health information is disclosed.",
+      "Abstract what each request needs from patient records into structured fields, to a 99.99% quality standard.",
+      "Work an assigned request queue in Jira from assignment to completion, following client-defined workflows."
+    ],
+    "tags": ["HIPAA", "PHI", "Data quality", "Jira"],
+    "links": []
+  },
+  {
+    "id": "uk-lab",
+    "title": "Student Engineering Technician",
+    "org": "University of Kentucky",
+    "unit": "Department of Horticulture · cold-hardiness research lab",
+    "supervisor": "Dr. Brent Arnoldussen",
+    "start": "2026-02",
+    "end": "2026-05",
+    "dates": "Feb 2026 – May 2026",
+    "type": "Part-time · on-site",
+    "place": "Lexington, KY",
+    "summary": "Replaced proprietary controller software with an open-source Python suite that runs ramp-and-soak profiles on up to 10 PID temperature controllers over Modbus RS-485, with logging and crash-safe auto-resume. Automated data parsing and QA/QC across 45+ sensors and controllers in 3 research systems, holding temperature error within 1 °C.",
+    "bullets": [
+      "Replaced the proprietary SOLO SL-SOFT app with an open-source Python control suite (CustomTkinter, Modbus ASCII over RS-485) for up to 10 SOLO PID controllers.",
+      "Threaded 2-second polling, CSV logging for every run, a start interlock while any controller auto-tunes, and a saved state file that resumes an experiment after a restart.",
+      "Built a software mock of the controllers to test without hardware, and the DTA tool that finds freezing events in grape buds (26 channels, LT50 to Excel).",
+      "Coordinated daily progress for a 5-person interdisciplinary undergraduate team; co-author of an ASABE manuscript in preparation."
+    ],
+    "tags": ["Python", "Modbus RS-485", "PID control", "Signal processing"],
+    "links": [
+      { "label": "Polar Pods Control", "href": "https://github.com/aviral07-code/Polar_Pods_Control" },
+      { "label": "DTA Analysis Tool", "href": "https://github.com/aviral07-code/DTA-Analysis-Tool" }
+    ]
+  },
+  {
+    "id": "uk-rag",
+    "title": "Student Worker (RAG Application Developer)",
+    "org": "University of Kentucky",
+    "unit": "RAG assistant for UK Libraries",
+    "start": "2024-09",
+    "end": "2025-01",
+    "dates": "Sep 2024 – Jan 2025",
+    "type": "Part-time · on-site",
+    "place": "Lexington, KY",
+    "summary": "Built the web app for UK Libraries' RAG assistant: multi-file upload, selective indexing, LlamaIndex + FAISS retrieval with BGE embeddings, and a grounded GPT-4o-mini prompt that declines when the documents lack the answer. Deployed on university servers for multi-user access.",
+    "bullets": [
+      "Gradio web app: multi-file upload (PDF, JSON, TXT), selective indexing and deletion, persistent JSON state and chat.",
+      "Retrieval: LlamaIndex + FAISS (384-dimension vectors), BAAI/bge-small-en-v1.5 embeddings, sentence chunking, a persisted index per file, top-10 retrieval.",
+      "Generation: GPT-4o-mini at temperature 0 with a context-only prompt that answers “I do not have the answer” when the documents do not contain it.",
+      "Duplicate-index detection and text cleaning; deployed on university servers and VMs for multi-user access."
+    ],
+    "tags": ["RAG", "LlamaIndex", "FAISS", "Gradio"],
+    "links": []
+  },
+  {
+    "id": "recorders",
+    "title": "Software Engineer, R&D",
+    "org": "Recorders & Medicare Systems",
+    "unit": "Clinical diagnostic devices",
+    "start": "2022-07",
+    "end": "2023-06",
+    "dates": "Jul 2022 – Jun 2023",
+    "type": "Full-time · on-site",
+    "place": "Panchkula, India",
+    "summary": "Built C#/.NET (WPF, MVVM) desktop software for EEG, ECG, X-ray and blood-pressure devices; engineered a service-oriented architecture for multi-VM deployment; designed SQL Server and MongoDB schemas that reduced query latency.",
+    "bullets": [
+      "Built C#/.NET desktop UIs (WPF/XAML, MVVM) in Visual Studio for EEG, ECG, X-ray and blood-pressure monitors.",
+      "Engineered a service-oriented architecture for multi-VM deployment and managed virtual machines to isolate, test and ship releases.",
+      "Designed SQL Server (T-SQL) and MongoDB schemas for device data, reducing query latency."
+    ],
+    "tags": ["C#", ".NET / WPF", "SQL Server", "MongoDB"],
+    "links": []
+  }
+]

@@ -1,0 +1,133 @@
+---
+import "@fontsource-variable/hanken-grotesk";
+import "@fontsource-variable/jetbrains-mono";
+import "@fontsource/instrument-serif/400.css";
+import "@fontsource/instrument-serif/400-italic.css";
+import "../styles/global.css";
+
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import Terminal from "../components/Terminal.astro";
+import { profile } from "../data";
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  type?: "website" | "article";
+  bodyClass?: string;
+}
+
+const { title, description, image = "/assets/profile.webp", type = "website", bodyClass = "" } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(image, Astro.site).href;
+
+const personLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  jobTitle: profile.role,
+  url: profile.site,
+  image: new URL("/assets/profile.webp", Astro.site).href,
+  email: `mailto:${profile.email}`,
+  address: { "@type": "PostalAddress", addressLocality: "Lexington", addressRegion: "KY", addressCountry: "US" },
+  alumniOf: [
+    { "@type": "CollegeOrUniversity", name: "University of Kentucky" },
+    { "@type": "CollegeOrUniversity", name: "Thapar Institute of Engineering & Technology" },
+  ],
+  knowsAbout: ["LLM agents", "Retrieval-augmented generation", "Reinforcement learning", "LLM evaluation", "Agent guardrails", "Distributed systems"],
+  knowsLanguage: profile.languages,
+  hasCredential: {
+    "@type": "EducationalOccupationalCredential",
+    name: "IBM RAG and Agentic AI Professional Certificate",
+    credentialCategory: "Professional Certificate",
+    dateCreated: "2026-08-03",
+    url: "https://coursera.org/verify/professional-cert/6TGI0KQGL9VK",
+    recognizedBy: { "@type": "Organization", name: "IBM" },
+  },
+  sameAs: [profile.linkedin, profile.github],
+};
+---
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="author" content={profile.name} />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#090a12" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f5f3ef" media="(prefers-color-scheme: light)" />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content="Aviral Garg" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- Theme before first paint: saved choice, else the visitor's system setting -->
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        d.classList.remove("no-js");
+        var t = null;
+        try { t = localStorage.getItem("theme"); } catch (e) {}
+        if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        d.dataset.theme = t;
+      })();
+    </script>
+
+    <script type="application/ld+json" set:html={JSON.stringify(personLd)} />
+    <slot name="head" />
+
+    {profile.goatcounter && (
+      <script is:inline async data-goatcounter={`https://${profile.goatcounter}.goatcounter.com/count`} src="//gc.zgo.at/count.js"></script>
+    )}
+  </head>
+  <body class={bodyClass}>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Nav />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <Terminal />
+    <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      import "../scripts/ui";
+    </script>
+
+    <style>
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 28px;
+        z-index: 250;
+        padding: 10px 16px;
+        border-radius: 999px;
+        background: var(--surface-2);
+        border: 1px solid var(--line-strong);
+        color: var(--text);
+        font-size: 0.82rem;
+        box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.6);
+        transform: translate(-50%, 24px);
+        opacity: 0;
+        pointer-events: none;
+        transition: transform 0.4s var(--ease-out), opacity 0.4s;
+      }
+      .toast:global(.show) { transform: translate(-50%, 0); opacity: 1; }
+    </style>
+  </body>
+</html>

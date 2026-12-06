@@ -1,0 +1,73 @@
+---
+import { profile, formatDate } from "../data";
+const year = new Date(profile.lastUpdated).getFullYear();
+---
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="sign">
+      <p class="display sign-name">Aviral Garg</p>
+      <p class="mono sign-role">{profile.role} · {profile.location}</p>
+    </div>
+
+    <ul class="foot-links mono">
+      <li><a class="link" href={`mailto:${profile.email}`}>email</a></li>
+      <li><a class="link" href={profile.linkedin} target="_blank" rel="noopener">linkedin ↗</a></li>
+      <li><a class="link" href={profile.github} target="_blank" rel="noopener">github ↗</a></li>
+      <li><a class="link" href={profile.resume} target="_blank" rel="noopener" data-goatcounter-click="resume-footer">resume ↗</a></li>
+    </ul>
+
+    <div class="meta mono">
+      <p>© {year} Aviral Garg · designed &amp; built by hand with Astro and WebGL2</p>
+      <p>
+        last updated <time datetime={profile.lastUpdated}>{formatDate(profile.lastUpdated)}</time> ·
+        <a class="link" href="https://github.com/aviral07-code/aviral07-code.github.io" target="_blank" rel="noopener">view source ↗</a> ·
+        <button class="term-hint" data-term-open>press <kbd>`</kbd> for a terminal</button>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    position: relative;
+    border-top: 1px solid var(--line);
+    background: color-mix(in oklab, var(--bg) 88%, transparent);
+    backdrop-filter: blur(6px);
+    padding-block: 56px 40px;
+  }
+  .footer-inner { display: grid; gap: 28px; grid-template-columns: 1fr auto; align-items: end; }
+  .sign-name { font-size: 2.2rem; line-height: 1; }
+  .sign-role { margin-top: 8px; font-size: 0.78rem; color: var(--muted); }
+  .foot-links { display: flex; gap: 22px; list-style: none; font-size: 0.85rem; }
+  .meta {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px 24px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+    font-size: 0.74rem;
+    color: var(--faint);
+  }
+  .meta a { color: var(--muted); }
+  .term-hint {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: var(--muted);
+    font: inherit;
+  }
+  .term-hint:hover { color: var(--accent); }
+  .term-hint kbd {
+    padding: 0 5px;
+    border: 1px solid var(--line-strong);
+    border-radius: 4px;
+    font-family: inherit;
+  }
+  @media (max-width: 720px) {
+    .footer-inner { grid-template-columns: 1fr; }
+    .foot-links { flex-wrap: wrap; }
+  }
+</style>

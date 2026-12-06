@@ -1,0 +1,149 @@
+---
+import { profile, projects, experience } from "../data";
+import { getCollection } from "astro:content";
+
+const built = new Set((await getCollection("work")).map((e) => e.id));
+
+const index = [
+  { label: "Home", hint: "page", href: "/" },
+  { label: "Work", hint: "section", href: "/#work" },
+  { label: "How I build", hint: "section", href: "/#principles" },
+  { label: "Experience", hint: "section", href: "/#experience" },
+  { label: "Skills & evidence", hint: "section", href: "/#skills" },
+  { label: "Certificate", hint: "section", href: "/#certificate" },
+  { label: "About", hint: "section", href: "/#about" },
+  { label: "Contact", hint: "section", href: "/#contact" },
+  { label: "Resume (PDF)", hint: "file", href: profile.resume, external: true },
+  { label: "GitHub", hint: "link", href: profile.github, external: true },
+  { label: "LinkedIn", hint: "link", href: profile.linkedin, external: true },
+  ...projects.map((p) => ({
+    label: p.title,
+    hint: built.has(p.id) ? "case study" : p.repo ? "code" : "project",
+    href: built.has(p.id) ? `/work/${p.id}` : p.repo ?? "/#work",
+    external: !built.has(p.id) && !!p.repo,
+    id: p.id,
+    tags: p.tags.join(" "),
+  })),
+];
+
+const termData = {
+  name: profile.name,
+  role: profile.role,
+  location: profile.location,
+  email: profile.email,
+  workAuth: profile.workAuth,
+  headline: profile.headline,
+  currently: profile.currently,
+  principles: profile.principles,
+  resume: profile.resume,
+  linkedin: profile.linkedin,
+  github: profile.github,
+  roles: experience.map((r) => ({ title: r.title, org: r.org, dates: r.dates })),
+  index,
+};
+---
+
+<div class="term" id="term" hidden>
+  <div class="term-backdrop" data-term-close></div>
+  <div class="term-panel" role="dialog" aria-modal="true" aria-labelledby="term-title">
+    <div class="term-bar mono">
+      <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span id="term-title">aviral@portfolio: ~</span>
+      <button class="term-x" data-term-close aria-label="Close terminal">esc</button>
+    </div>
+    <div class="term-body mono" id="term-log" aria-live="polite"></div>
+    <div class="term-input-row mono">
+      <label for="term-input" class="prompt"><span class="p-user">aviral</span><span class="p-at">@</span><span class="p-host">portfolio</span> <span class="p-path">~</span> <span class="p-sign">$</span></label>
+      <input id="term-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type help, or search projects…" role="combobox" aria-expanded="false" aria-controls="term-suggest" aria-autocomplete="list" />
+    </div>
+    <ul class="term-suggest mono" id="term-suggest" role="listbox" aria-label="Matches"></ul>
+    <div class="term-foot mono">
+      <span><kbd>↑</kbd><kbd>↓</kbd> move</span>
+      <span><kbd>↵</kbd> run / open</span>
+      <span><kbd>tab</kbd> complete</span>
+      <span><kbd>esc</kbd> close</span>
+    </div>
+  </div>
+</div>
+<script type="application/json" id="term-data" set:html={JSON.stringify(termData)} />
+
+<script>
+  import "../scripts/terminal";
+</script>
+
+<style>
+  .term { position: fixed; inset: 0; z-index: 200; display: grid; place-items: start center; padding: 12vh 16px 16px; }
+  .term[hidden] { display: none; }
+  .term-backdrop { position: absolute; inset: 0; background: rgba(4, 4, 10, 0.55); backdrop-filter: blur(6px); animation: fade 0.25s ease both; }
+  :global([data-theme="light"]) .term-backdrop { background: rgba(30, 26, 40, 0.28); }
+  .term-panel {
+    position: relative;
+    width: min(720px, 100%);
+    max-height: 76vh;
+    display: flex;
+    flex-direction: column;
+    background: #0b0b14;
+    color: #e6e2ee;
+    border: 1px solid #2c2741;
+    border-radius: 14px;
+    box-shadow: 0 40px 120px -30px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+    overflow: hidden;
+    animation: pop 0.35s var(--ease-out) both;
+  }
+  .term-bar {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 14px;
+    border-bottom: 1px solid #221e33;
+    font-size: 0.75rem;
+    color: #8f86a3;
+  }
+  .dots { display: inline-flex; gap: 6px; }
+  .dots i { width: 10px; height: 10px; border-radius: 50%; background: #2c2741; }
+  .dots i:first-child { background: #e8627f; }
+  .term-x { margin-left: auto; background: none; border: 1px solid #2c2741; border-radius: 5px; padding: 1px 7px; color: #8f86a3; font: inherit; }
+  .term-body {
+    overflow-y: auto;
+    padding: 14px 16px 4px;
+    font-size: 0.82rem;
+    line-height: 1.6;
+    min-height: 0;
+    flex: 1 1 auto;
+  }
+  .term-body:empty { display: none; }
+  .term-body :global(.line) { white-space: pre-wrap; word-break: break-word; }
+  .term-body :global(.cmd) { color: #fff; }
+  .term-body :global(.cmd)::before { content: "$ "; color: #e8627f; }
+  .term-body :global(.dim) { color: #8f86a3; }
+  .term-body :global(.ok) { color: #7fd1b0; }
+  .term-body :global(.warn) { color: #dcaa5e; }
+  .term-body :global(.err) { color: #ff7b93; }
+  .term-body :global(.acc) { color: #9fb0ff; }
+  .term-body :global(a) { color: #9fb0ff; text-decoration: underline; text-underline-offset: 3px; }
+  .term-input-row { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-top: 1px solid #1a1729; }
+  .term-body:empty + .term-input-row { border-top: 0; }
+  .prompt { flex: none; font-size: 0.82rem; }
+  .p-user { color: #e8627f; }
+  .p-at, .p-sign { color: #6d6582; }
+  .p-host { color: #9fb0ff; }
+  .p-path { color: #7fd1b0; }
+  #term-input { flex: 1; min-width: 0; background: none; border: 0; outline: none; font-size: 0.9rem; color: #fff; caret-color: #e8627f; }
+  #term-input::placeholder { color: #5c5571; }
+  .term-suggest { list-style: none; max-height: 280px; overflow-y: auto; padding: 0 8px 8px; }
+  .term-suggest:empty { display: none; }
+  .term-suggest :global(li) {
+    display: flex; justify-content: space-between; gap: 16px;
+    padding: 9px 10px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    color: #c9c2d6;
+    cursor: pointer;
+  }
+  .term-suggest :global(li .h) { color: #6d6582; font-size: 0.72rem; }
+  .term-suggest :global(li[aria-selected="true"]) { background: #1b1828; color: #fff; }
+  .term-suggest :global(li[aria-selected="true"] .h) { color: #e8627f; }
+  .term-foot { display: flex; gap: 16px; flex-wrap: wrap; padding: 9px 16px; border-top: 1px solid #1a1729; font-size: 0.68rem; color: #6d6582; }
+  .term-foot kbd { padding: 0 4px; margin-right: 3px; border: 1px solid #2c2741; border-radius: 4px; font-family: inherit; }
+  @keyframes fade { from { opacity: 0; } }
+  @keyframes pop { from { opacity: 0; transform: translateY(-10px) scale(0.985); } }
+  @media (max-width: 600px) { .prompt .p-user, .prompt .p-at, .prompt .p-host { display: none; } .term-foot { display: none; } }
+</style>

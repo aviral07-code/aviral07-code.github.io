@@ -1,0 +1,22 @@
+---
+import Base from "../layouts/Base.astro";
+import SignalCanvas from "../components/SignalCanvas.astro";
+import Hero from "../components/home/Hero.astro";
+import ProofBar from "../components/home/ProofBar.astro";
+import Pillars from "../components/home/Pillars.astro";
+import { getCollection } from "astro:content";
+
+const built = (await getCollection("work")).map((e) => e.id);
+---
+
+<Base
+  title="Aviral Garg — AI & Software Engineer"
+  description="AI and software engineer building LLM agents, RAG and reinforcement-learning systems that hold up under measurement. M.S. CS, University of Kentucky."
+>
+  <SignalCanvas />
+  <Hero />
+  <ProofBar built={built} />
+  <Pillars built={built} />
+  <section id="work" data-signal="dim" style="min-height:120vh"></section>
+  <section id="contact" data-signal="monogram" style="min-height:100vh"></section>
+</Base>

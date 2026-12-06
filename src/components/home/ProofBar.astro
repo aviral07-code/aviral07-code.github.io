@@ -1,0 +1,143 @@
+---
+import { profile } from "../../data";
+interface Props { built: string[] }
+const { built } = Astro.props;
+const target = (href: string) => {
+  const slug = href.split("/").pop()!;
+  return built.includes(slug) ? href : `#p-${slug}`;
+};
+const [zero, dots, strike, pods] = profile.proof;
+---
+
+<section id="proof" class="proof-wrap" aria-label="Proof in four numbers">
+  <div class="wrap">
+    <ol class="proof panel ticks">
+      <li data-reveal style="--d:0">
+        <a class="cell" href={target(zero.href)} data-measure>
+          <span class="label measured">measured</span>
+          <span class="num mono"><span data-countdown="9">{zero.value}</span></span>
+          <span class="viz learn mono" aria-hidden="true"><span>learn ≈ 9 calls</span><span class="arrow">→</span><span class="rep">replay 0</span></span>
+          <span class="txt">{zero.label}</span>
+        </a>
+      </li>
+      <li data-reveal style="--d:1">
+        <a class="cell" href={target(dots.href)} data-measure>
+          <span class="label verified">verified</span>
+          <span class="num mono">{dots.value}</span>
+          <span class="viz dots" aria-hidden="true">{Array.from({ length: 14 }, (_, i) => <i style={`--i:${i}`}></i>)}</span>
+          <span class="txt">{dots.label}</span>
+        </a>
+      </li>
+      <li data-reveal style="--d:2">
+        <a class="cell" href={target(strike.href)} data-measure>
+          <span class="label limits">disproved</span>
+          <span class="num mono strike"><s class="was">5.72</s><span class="now">0.94</span></span>
+          <span class="viz ladder mono" aria-hidden="true"><span>backtest</span><span class="arrow">→</span><span>permutation test</span></span>
+          <span class="txt">{strike.label}</span>
+        </a>
+      </li>
+      <li data-reveal style="--d:3">
+        <a class="cell" href={target(pods.href)} data-measure>
+          <span class="label measured">in the lab</span>
+          <span class="num mono">{pods.value}</span>
+          <span class="viz pods" aria-hidden="true">{Array.from({ length: 10 }, (_, i) => <i style={`--i:${i}`}></i>)}</span>
+          <span class="txt">{pods.label}</span>
+        </a>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<style>
+  .proof-wrap { position: relative; padding-bottom: clamp(60px, 8vw, 100px); }
+  .proof {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    list-style: none;
+    background: color-mix(in oklab, var(--surface) 78%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .proof li + li { border-left: 1px solid var(--line); }
+  .cell {
+    position: relative;
+    height: 100%;
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    padding: 26px 24px 24px;
+    transition: background-color 0.3s;
+  }
+  .cell:hover { background: color-mix(in oklab, var(--surface-2) 70%, transparent); }
+  .cell::after {
+    content: "↗";
+    position: absolute;
+    top: 22px; right: 20px;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--faint);
+    transition: color 0.2s, transform 0.3s var(--ease-out);
+  }
+  .cell:hover::after { color: var(--accent); transform: translate(2px, -2px); }
+  .label { justify-self: start; }
+  .num {
+    font-size: clamp(2.1rem, 1.4rem + 2vw, 3rem);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .txt { font-size: 0.9rem; color: var(--muted); line-height: 1.5; }
+  .viz { min-height: 14px; display: flex; align-items: center; gap: 6px; font-size: 0.7rem; color: var(--faint); }
+
+  .learn .rep { color: var(--accent-2); }
+  .ladder .arrow, .learn .arrow { color: var(--accent); }
+
+  /* 14 dots fill one by one */
+  .dots { gap: 4px; }
+  .dots i { width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--line-strong); }
+  .measured .dots i { animation: fill 0.3s var(--ease-out) forwards; animation-delay: calc(var(--i) * 70ms + 300ms); }
+  @keyframes fill { to { background: var(--ok); border-color: var(--ok); } }
+
+  /* the too-good number gets struck through */
+  .strike { display: inline-flex; align-items: baseline; gap: 12px; }
+  .was { position: relative; text-decoration: none; color: var(--faint); font-size: 0.62em; }
+  .was::after {
+    content: "";
+    position: absolute;
+    left: -4%; top: 52%;
+    width: 108%; height: 2px;
+    background: var(--warn);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .measured .was::after { transition: transform 0.6s var(--ease-out) 0.4s; transform: scaleX(1); }
+  .now { opacity: 0; transform: translateY(6px); }
+  .measured .now { transition: opacity 0.6s 0.9s, transform 0.6s var(--ease-out) 0.9s; opacity: 1; transform: none; }
+
+  /* 10 pods warm up in sequence */
+  .pods { gap: 5px; }
+  .pods i { width: 9px; height: 11px; border-radius: 3px; border: 1px solid var(--line-strong); }
+  .measured .pods i { animation: warm 2.6s var(--ease-in-out) infinite; animation-delay: calc(var(--i) * 120ms); }
+  @keyframes warm {
+    0%, 100% { background: color-mix(in oklab, var(--accent-2) 55%, transparent); border-color: var(--accent-2); }
+    50% { background: color-mix(in oklab, var(--accent) 75%, transparent); border-color: var(--accent); }
+  }
+
+  :global(.no-js) .now, :global(html:not(.js)) .now { opacity: 1; transform: none; }
+
+  @media (max-width: 1000px) {
+    .proof { grid-template-columns: repeat(2, 1fr); }
+    .proof li:nth-child(3) { border-left: 0; }
+    .proof li:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 520px) {
+    .proof { grid-template-columns: 1fr; }
+    .proof li + li { border-left: 0; border-top: 1px solid var(--line); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .now { opacity: 1; transform: none; }
+    .was::after { transform: scaleX(1); }
+    .dots i { background: var(--ok); border-color: var(--ok); }
+  }
+</style>

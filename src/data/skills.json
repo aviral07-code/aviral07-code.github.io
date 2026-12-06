@@ -1,0 +1,71 @@
+{
+  "levels": {
+    "core": "Used in several shipped projects or jobs",
+    "working": "Used for real in at least one",
+    "familiar": "Course or certificate only, no project yet"
+  },
+  "groups": [
+    {
+      "name": "LLMs & agents",
+      "skills": [
+        { "name": "LLM agents & tool calling", "level": "core", "evidence": ["computer-use-agent", "voice-agent"] },
+        { "name": "Agent guardrails", "level": "core", "note": "allowlists, approval gates, sandboxing, PII redaction, audit logs", "evidence": ["computer-use-agent", "voice-agent"] },
+        { "name": "RAG · LlamaIndex · FAISS", "level": "core", "evidence": ["uk-libraries-rag", "risk-aware-portfolio"] },
+        { "name": "LLM evaluation & fact-checking", "level": "working", "evidence": ["risk-aware-portfolio"] },
+        { "name": "OpenAI · Gemini · Qwen · Llama", "level": "working", "evidence": ["uk-libraries-rag", "computer-use-agent", "risk-aware-portfolio"] },
+        { "name": "Speech: faster-whisper, VAD", "level": "working", "evidence": ["voice-agent"] },
+        { "name": "LangChain · LangGraph · CrewAI · MCP", "level": "familiar", "evidence": ["ibm-cert"] }
+      ]
+    },
+    {
+      "name": "Machine learning",
+      "skills": [
+        { "name": "Reinforcement learning (PPO)", "level": "core", "note": "Ray RLlib, Stable-Baselines3, custom Gymnasium envs, CVaR reward shaping", "evidence": ["risk-aware-portfolio", "dynamic-portfolio"] },
+        { "name": "Statistical testing", "level": "working", "note": "permutation tests, block bootstrap, deflated Sharpe, power analysis, rank IC", "evidence": ["risk-aware-portfolio"] },
+        { "name": "Contextual bandits (LinUCB)", "level": "working", "evidence": ["dynamic-portfolio"] },
+        { "name": "NLP: BERT, TF-IDF, FinBERT", "level": "working", "evidence": ["fake-news", "risk-aware-portfolio"] },
+        { "name": "PyTorch · Transformers · scikit-learn", "level": "working", "evidence": ["fake-news"] },
+        { "name": "Signal processing", "level": "working", "evidence": ["dta-tool"] }
+      ]
+    },
+    {
+      "name": "Languages",
+      "skills": [
+        { "name": "Python", "level": "core", "evidence": ["computer-use-agent", "risk-aware-portfolio", "voice-agent", "polar-pods", "dta-tool", "knative-autoscaling"] },
+        { "name": "C# · .NET · WPF", "level": "working", "evidence": ["recorders"] },
+        { "name": "C", "level": "working", "evidence": ["file-server"] },
+        { "name": "TypeScript · JavaScript", "level": "working", "evidence": ["aws-pipeline", "medipure"] },
+        { "name": "SQL (T-SQL)", "level": "working", "evidence": ["recorders"] },
+        { "name": "Bash", "level": "working", "evidence": ["knative-autoscaling", "aws-pipeline"] },
+        { "name": "C++", "level": "working", "evidence": ["robocar"] },
+        { "name": "HTML · CSS", "level": "working", "evidence": ["portfolio"] },
+        { "name": "Swift (AppKit)", "level": "familiar", "evidence": ["voice-agent"] }
+      ]
+    },
+    {
+      "name": "Backend, cloud & systems",
+      "skills": [
+        { "name": "FastAPI · Pydantic · Typer", "level": "working", "evidence": ["computer-use-agent", "voice-agent"] },
+        { "name": "AWS: CDK, Lambda, S3, DynamoDB, EC2", "level": "working", "evidence": ["aws-pipeline"] },
+        { "name": "Kubernetes · Knative · Docker", "level": "working", "evidence": ["knative-autoscaling"] },
+        { "name": "Distributed systems · Sun RPC", "level": "working", "evidence": ["file-server", "knative-autoscaling"] },
+        { "name": "macOS security: Seatbelt, SSRF defence", "level": "working", "evidence": ["voice-agent"] },
+        { "name": "React · Vite · Tailwind", "level": "working", "evidence": ["aws-pipeline"] },
+        { "name": "Gradio · Plotly", "level": "working", "evidence": ["uk-libraries-rag", "risk-aware-portfolio"] },
+        { "name": "Desktop GUIs: Tkinter, Qt, WPF", "level": "working", "evidence": ["polar-pods", "openpilot-ui", "recorders"] }
+      ]
+    },
+    {
+      "name": "Data, hardware & quality",
+      "skills": [
+        { "name": "pytest · invariant & regression suites", "level": "core", "evidence": ["computer-use-agent", "voice-agent", "risk-aware-portfolio"] },
+        { "name": "pandas · NumPy · SciPy", "level": "core", "evidence": ["risk-aware-portfolio", "dta-tool", "dynamic-portfolio", "polar-pods"] },
+        { "name": "SQL Server · MongoDB · DynamoDB", "level": "working", "evidence": ["recorders", "aws-pipeline"] },
+        { "name": "Modbus · RS-485 · PID control", "level": "working", "evidence": ["polar-pods"] },
+        { "name": "Clinical devices: EEG, ECG, X-ray", "level": "working", "evidence": ["recorders"] },
+        { "name": "HIPAA & PHI handling", "level": "working", "evidence": ["valerion", "recorders"] },
+        { "name": "Git · Jira · Visual Studio · Jupyter", "level": "working", "evidence": ["valerion", "recorders"] }
+      ]
+    }
+  ]
+}

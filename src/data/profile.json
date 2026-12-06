@@ -1,0 +1,140 @@
+{
+  "name": "Aviral Garg",
+  "role": "AI & Software Engineer",
+  "location": "Lexington, Kentucky",
+  "locationShort": "Lexington, KY",
+  "timezone": "America/New_York",
+  "email": "aviralk.garg@gmail.com",
+  "github": "https://github.com/aviral07-code",
+  "githubHandle": "aviral07-code",
+  "linkedin": "https://www.linkedin.com/in/aviral-garg-011273208",
+  "linkedinHandle": "aviral-garg-011273208",
+  "site": "https://aviral07-code.github.io",
+  "resume": "/assets/resume.pdf",
+  "formspree": "https://formspree.io/f/mpqqqloa",
+  "goatcounter": "",
+  "lastUpdated": "2026-12-06",
+
+  "headline": "I build LLM agents and ML systems that hold up under measurement.",
+  "subline": "M.S. Computer Science, University of Kentucky. Computer-use agents that replay with zero model calls, a reinforcement-learning study that caught its own false positive, and software for medical devices and lab hardware.",
+  "positioning": "I build AI systems that hold up under measurement: LLM agents, RAG and reinforcement learning, verified by tests, sealed evaluations and fact-checkers.",
+  "currently": "Release of Information Specialist at Valerion Health · open to AI, ML and software roles",
+
+  "status": [
+    { "label": "Authorized to work in the U.S. now", "detail": "F-1 OPT, EAD in hand" },
+    { "label": "STEM OPT eligible", "detail": "24-month extension" },
+    { "label": "Open to relocation", "detail": "on-site, hybrid or remote" }
+  ],
+  "workAuth": "Authorized to work in the U.S. now (F-1 OPT, EAD in hand) and eligible for the STEM OPT extension. Eligible for employer-sponsored deemed-export licensing (ITAR/EAR).",
+
+  "proof": [
+    { "value": "0", "label": "model calls to replay a task my agent learned once", "href": "/work/computer-use-agent", "kind": "zero" },
+    { "value": "14/14", "label": "sandbox escape attempts blocked in my voice agent", "href": "/work/voice-agent", "kind": "dots" },
+    { "value": "5.72 → 0.94", "label": "a too-good Sharpe ratio I caught and explained", "href": "/work/risk-aware-portfolio", "kind": "strike" },
+    { "value": "10", "label": "temperature controllers my lab software runs at once over Modbus", "href": "/work/polar-pods", "kind": "pods" }
+  ],
+
+  "pillars": [
+    {
+      "id": "agents",
+      "index": "01",
+      "title": "Reliable agentic AI",
+      "claim": "I design LLM agents that are safe and cheap to run in production.",
+      "proof": [
+        "Computer-use agent: about 9 model calls to learn a task, 0 to replay it, 133 tests",
+        "Voice agent for macOS: 54 tools, every shell command in a kernel sandbox, 14/14 escapes blocked",
+        "RAG assistant for UK Libraries; IBM RAG & Agentic AI certificate"
+      ],
+      "links": [
+        { "label": "Computer-use agent", "href": "/work/computer-use-agent" },
+        { "label": "Voice agent", "href": "/work/voice-agent" }
+      ]
+    },
+    {
+      "id": "evaluation",
+      "index": "02",
+      "title": "Rigorous ML and evaluation",
+      "claim": "I find and kill my own false positives, and I report the nulls.",
+      "proof": [
+        "Sharpe 5.72 traced to memorisation; a permutation test took it to 0.94",
+        "A sealed two-year test window, opened once after every setting was frozen",
+        "LLM risk auditor rebuilt from 0/7 to 10/10 clean verdicts"
+      ],
+      "links": [{ "label": "Risk-Aware portfolio", "href": "/work/risk-aware-portfolio" }]
+    },
+    {
+      "id": "real-world",
+      "index": "03",
+      "title": "Software that touches the real world",
+      "claim": "I ship code for hardware, clinics and the cloud.",
+      "proof": [
+        "Polar Pods: 10 PID controllers over Modbus RS-485 for a cold-hardiness lab",
+        "C#/.NET software for EEG, ECG, X-ray and blood-pressure devices",
+        "AWS CDK pipeline, Knative autoscaling study, Sun RPC file server"
+      ],
+      "links": [
+        { "label": "Polar Pods", "href": "/work/polar-pods" },
+        { "label": "AWS pipeline", "href": "/work/aws-pipeline" }
+      ]
+    }
+  ],
+
+  "principles": [
+    { "title": "Measure before claiming.", "body": "A test window opened once, permutation tests, attack corpora re-run instead of remembered." },
+    { "title": "Make production deterministic.", "body": "Let the model discover once; replay without it." },
+    { "title": "Numbers in code, words in the model.", "body": "A risk engine computes; the LLM explains; a checker verifies." },
+    { "title": "Guardrails are part of the product.", "body": "Sandboxes, approval gates, PII redaction, audit logs." }
+  ],
+
+  "quotes": [
+    { "text": "Compute in code, explain in language, and verify the explanation against the computation.", "source": "Risk-Aware working paper" },
+    { "text": "Discovery is expensive and probabilistic; production must be cheap and deterministic.", "source": "Computer-use agent" },
+    { "text": "Measure the benchmark before the model.", "source": "Risk-Aware working paper" }
+  ],
+
+  "about": [
+    "I grew up in Patiala, Punjab, and studied Electronics & Computer Engineering at Thapar Institute there. My first projects mixed hardware and software: an Arduino robot, an Android app that connected NGOs with donors, and a blockchain prototype for tracking medicines.",
+    "After graduating in 2022 I spent a year as an R&D software engineer at Recorders & Medicare Systems, writing C#/.NET software for EEG, ECG and X-ray machines, where a wrong number is a wrong diagnosis.",
+    "I moved to Lexington for an M.S. in Computer Science at the University of Kentucky, which I finished in May 2026. There I built the web app for the university library's RAG assistant, wrote control software for a plant cold-hardiness lab, and spent my master's project proving that a reinforcement-learning portfolio manager had not found the edge it appeared to have.",
+    "What ties it together: I like systems that have to be right, and I like measuring them until I know they are."
+  ],
+  "outside": "Outside work I play badminton and tennis, train at the gym and play guitar. I speak English, Hindi and Punjabi.",
+  "languages": ["English", "Hindi", "Punjabi"],
+  "interests": ["Badminton", "Tennis", "Gym", "Guitar"],
+
+  "education": [
+    {
+      "degree": "M.S., Computer Science",
+      "school": "University of Kentucky",
+      "place": "Lexington, KY",
+      "years": "2024 – 2026",
+      "note": "Graduated May 2026 · Plan B with a Master's Project (CS 610)",
+      "logo": "/assets/Kentucky_Wildcats.png",
+      "courses": [
+        "Topics in AI: Generative Machine Learning",
+        "Algorithm Design",
+        "Network Security",
+        "Compiler Design",
+        "Models of Computation",
+        "Data Mining",
+        "Modern Operating Systems",
+        "Special Topics in Systems",
+        "Sequential Decision Making",
+        "Master's Project: Risk-Aware AI Portfolio Management"
+      ]
+    },
+    {
+      "degree": "B.Tech, Electronics & Computer Engineering",
+      "school": "Thapar Institute of Engineering & Technology",
+      "place": "Patiala, Punjab, India",
+      "years": "2018 – 2022",
+      "note": "Hardware first: embedded systems, signals, digital design",
+      "logo": "/assets/thapar.svg",
+      "courses": [
+        "Embedded Systems", "Signals and Systems", "Digital System Design", "Data Structures and Algorithms",
+        "Operating Systems", "Computer Architecture", "Digital Signal Processing", "Computer and Communication Networks",
+        "Database Management Systems", "Theory of Computation", "Machine Learning", "Cloud Computing"
+      ]
+    }
+  ]
+}

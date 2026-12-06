@@ -1,0 +1,49 @@
+{
+  "program": {
+    "id": "ibm-cert",
+    "name": "IBM RAG and Agentic AI Professional Certificate",
+    "issuer": "IBM · Coursera",
+    "earned": "Aug 3, 2026",
+    "courses": 10,
+    "pdf": "/assets/certs/ibm-rag-and-agentic-ai-professional-certificate.pdf",
+    "verify": "https://coursera.org/verify/professional-cert/6TGI0KQGL9VK",
+    "phases": [
+      {
+        "name": "Generative AI foundations",
+        "items": [
+          { "n": 1, "name": "Develop Generative AI Applications: Get Started", "date": "Jul 24, 2026", "pdf": "/assets/certs/01-develop-generative-ai-applications.pdf" },
+          { "n": 2, "name": "Build Multimodal Generative AI Applications", "date": "Jul 25, 2026", "pdf": "/assets/certs/02-build-multimodal-generative-ai-applications.pdf" }
+        ]
+      },
+      {
+        "name": "Retrieval-augmented generation",
+        "items": [
+          { "n": 3, "name": "Build RAG Applications: Get Started", "date": "Jul 24, 2026", "pdf": "/assets/certs/03-build-rag-applications.pdf" },
+          { "n": 4, "name": "Vector Databases for RAG: An Introduction", "date": "Jul 25, 2026", "pdf": "/assets/certs/04-vector-databases-for-rag.pdf" },
+          { "n": 5, "name": "Advanced RAG with Vector Databases and Retrievers", "date": "Jul 25, 2026", "pdf": "/assets/certs/05-advanced-rag-vector-databases-retrievers.pdf" }
+        ]
+      },
+      {
+        "name": "Agentic systems",
+        "items": [
+          { "n": 6, "name": "Fundamentals of Building AI Agents", "date": "Jul 27, 2026", "pdf": "/assets/certs/06-fundamentals-of-building-ai-agents.pdf" },
+          { "n": 7, "name": "Agentic AI with LangChain and LangGraph", "date": "Jul 27, 2026", "pdf": "/assets/certs/07-agentic-ai-langchain-langgraph.pdf" },
+          { "n": 8, "name": "Agentic AI with LangGraph, CrewAI, AutoGen and BeeAI", "date": "Jul 27, 2026", "pdf": "/assets/certs/08-agentic-ai-langgraph-crewai-autogen-beeai.pdf" },
+          { "n": 9, "name": "Build AI Agents using MCP", "date": "Jul 27, 2026", "pdf": "/assets/certs/09-build-ai-agents-using-mcp.pdf" }
+        ]
+      },
+      {
+        "name": "Capstone",
+        "items": [
+          { "n": 10, "name": "RAG and Agentic AI Capstone Project", "date": "Aug 3, 2026", "pdf": "/assets/certs/10-rag-and-agentic-ai-capstone-project.pdf" }
+        ]
+      }
+    ]
+  },
+  "earlier": [
+    { "name": "Java for Beginners: Getting Started", "issuer": "Coursera", "date": "Sep 2023" },
+    { "name": "Machine Learning A–Z: AI, Python & R", "issuer": "Udemy", "date": "Sep 2023" },
+    { "name": "Mastering Data Structures & Algorithms in C/C++", "issuer": "Udemy", "date": "Jul 2023" },
+    { "name": "Python 3.11", "issuer": "Udemy", "date": "May 2023" }
+  ]
+}

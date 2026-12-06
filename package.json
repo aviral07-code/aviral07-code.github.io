@@ -1,0 +1,24 @@
+{
+  "name": "aviral-garg-portfolio",
+  "type": "module",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Portfolio of Aviral Garg, AI & software engineer",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^8.1.6",
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "astro": "^7.4.14"
+  }
+}

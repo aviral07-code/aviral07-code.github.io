@@ -1,0 +1,172 @@
+---
+import { profile } from "../../data";
+---
+
+<section class="hero" id="top" data-signal="hero" aria-labelledby="hero-name">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow hero-eyebrow" data-reveal>{profile.role} · {profile.locationShort}</p>
+
+      <h1 id="hero-name" class="display hero-name" data-reveal style="--d:1">
+        Aviral <em class="grad-text">Garg</em>
+      </h1>
+
+      <p class="hero-headline" data-reveal style="--d:2">
+        I build LLM agents and ML systems that <span class="hl">hold up under measurement.</span>
+      </p>
+
+      <p class="hero-sub" data-reveal style="--d:3">{profile.subline}</p>
+
+      <ul class="chips" data-reveal style="--d:4" aria-label="Work status">
+        {profile.status.map((s, i) => (
+          <li class={i === 0 ? "chip chip-live" : "chip"}>
+            <span class="chip-dot" aria-hidden="true"></span>
+            {s.label}
+            <span class="chip-detail">{s.detail}</span>
+          </li>
+        ))}
+      </ul>
+
+      <div class="cta" data-reveal style="--d:5">
+        <a class="btn primary" href="#work" data-magnetic>
+          See my work
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn" href={profile.resume} target="_blank" rel="noopener" data-magnetic data-goatcounter-click="resume-hero">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+          Download resume
+        </a>
+        <span class="socials">
+          <a class="social" href={profile.github} target="_blank" rel="noopener" aria-label="GitHub profile" data-magnetic="0.4" data-goatcounter-click="github-hero">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          </a>
+          <a class="social" href={profile.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn profile" data-magnetic="0.4" data-goatcounter-click="linkedin-hero">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+          </a>
+          <a class="social" href={`mailto:${profile.email}`} aria-label={`Email ${profile.email}`} data-magnetic="0.4">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
+          </a>
+        </span>
+      </div>
+    </div>
+
+    <p class="readout mono" aria-hidden="true">
+      <span class="ro-dot"></span><span>signal</span><span class="ro-sep">/</span><span data-readout>noise</span>
+      <span class="ro-hint">move your cursor through it</span>
+    </p>
+  </div>
+
+  <a class="scroll-cue mono" href="#proof" aria-label="Scroll to proof">
+    <span class="cue-line" aria-hidden="true"></span>scroll
+  </a>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: grid;
+    align-items: center;
+    padding-top: calc(var(--nav-h) + 40px);
+    padding-bottom: 96px;
+  }
+  .hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr); gap: 40px; }
+  .hero-copy { display: grid; gap: 22px; align-content: center; max-width: 640px; }
+  .hero-eyebrow { color: var(--muted); }
+  .hero-name {
+    font-size: var(--step-5);
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    margin-top: -4px;
+  }
+  .hero-name em { font-style: italic; padding-right: 0.06em; }
+  .hero-headline {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    line-height: 1.22;
+    max-width: 24ch;
+    color: var(--text);
+  }
+  .hl {
+    background-image: linear-gradient(transparent 62%, color-mix(in oklab, var(--accent-deep) 34%, transparent) 62%, color-mix(in oklab, var(--accent-deep) 34%, transparent) 92%, transparent 92%);
+    background-size: 0% 100%;
+    background-repeat: no-repeat;
+    transition: background-size 1.2s var(--ease-out) 0.9s;
+  }
+  :global(.in) .hl, .hero-headline:global(.in) .hl { background-size: 100% 100%; }
+  .hero-sub { color: var(--muted); max-width: 56ch; font-size: 1.02rem; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
+  .chip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--surface) 70%, transparent);
+    backdrop-filter: blur(6px);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--text);
+  }
+  .chip-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-2); }
+  .chip-live .chip-dot { background: var(--ok); color: var(--ok); animation: pulse 2.4s var(--ease-in-out) infinite; }
+  .chip-detail { color: var(--faint); }
+
+  .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 6px; }
+  .socials { display: inline-flex; gap: 6px; margin-left: 6px; }
+  .social {
+    display: grid;
+    place-items: center;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .social:hover { color: var(--text); border-color: var(--accent); }
+  .social svg { width: 18px; height: 18px; }
+
+  .readout {
+    position: absolute;
+    right: var(--gutter);
+    bottom: -40px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.72rem;
+    color: var(--faint);
+    letter-spacing: 0.04em;
+  }
+  .ro-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); color: var(--accent); animation: pulse 2s infinite; }
+  .ro-sep { opacity: 0.5; }
+  [data-readout] { color: var(--text); }
+  .ro-hint { margin-left: 10px; padding-left: 10px; border-left: 1px solid var(--line-strong); }
+
+  .scroll-cue {
+    position: absolute;
+    left: 50%;
+    bottom: 26px;
+    transform: translateX(-50%);
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+  .cue-line { width: 1px; height: 38px; background: linear-gradient(var(--accent), transparent); transform-origin: top; animation: cue 2.2s var(--ease-in-out) infinite; }
+  @keyframes cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+
+  @media (max-width: 900px) {
+    .hero { align-items: end; padding-top: calc(var(--nav-h) + 30svh); }
+    .hero-grid { grid-template-columns: 1fr; }
+    .readout { position: static; order: -1; }
+    .ro-hint { display: none; }
+    .scroll-cue { display: none; }
+  }
+  @media (hover: none) { .ro-hint { display: none; } }
+</style>

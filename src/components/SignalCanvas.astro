@@ -1,0 +1,45 @@
+---
+/* Fixed full-screen WebGL2 layer. Loads after the page is interactive; without WebGL2 a soft glow stays. */
+---
+<div class="signal-fallback" aria-hidden="true"></div>
+<canvas class="signal" id="signal" aria-hidden="true"></canvas>
+
+<script>
+  const canvas = document.getElementById("signal") as HTMLCanvasElement | null;
+  if (canvas) {
+    const go = () =>
+      import("../scripts/signal/engine")
+        .then((m) => m.startSignal(canvas))
+        .catch((err) => console.warn("signal: falling back to static glow", err));
+    if ("requestIdleCallback" in window) requestIdleCallback(go, { timeout: 900 });
+    else setTimeout(go, 250);
+  }
+</script>
+
+<style>
+  .signal {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100lvh;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1.4s var(--ease-out);
+  }
+  .signal:global(.live) { opacity: 1; }
+  .signal-fallback {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background:
+      radial-gradient(38vmax 30vmax at 74% 42%, color-mix(in oklab, var(--accent-deep) 16%, transparent), transparent 70%),
+      radial-gradient(30vmax 26vmax at 84% 58%, color-mix(in oklab, var(--accent-2) 12%, transparent), transparent 70%);
+  }
+  @media (max-width: 900px) {
+    .signal-fallback {
+      background: radial-gradient(60vmax 40vmax at 50% 18%, color-mix(in oklab, var(--accent-deep) 14%, transparent), transparent 70%);
+    }
+  }
+</style>
