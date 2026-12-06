@@ -21,6 +21,8 @@ const work = defineCollection({
     links: z.array(z.object({ label: z.string(), href: z.string(), note: z.string().optional() })).default([]),
     glance: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
     quote: z.string().optional(),
+    /** Particle shape behind the page header: network, bars, pods, noise or monogram. */
+    signal: z.enum(["hero", "network", "bars", "pods", "dim", "monogram"]).default("dim"),
   }),
 });
 

@@ -1,0 +1,19 @@
+---
+import { getCollection, render } from "astro:content";
+import CaseStudy from "../../layouts/CaseStudy.astro";
+
+export async function getStaticPaths() {
+  const entries = (await getCollection("work")).sort((a, b) => a.data.order - b.data.order);
+  return entries.map((entry, i) => {
+    const n = entries[i + 1];
+    return { params: { slug: entry.id }, props: { entry, next: n ? { id: n.id, title: n.data.title } : null } };
+  });
+}
+
+const { entry, next } = Astro.props;
+const { Content, headings } = await render(entry);
+---
+
+<CaseStudy entry={entry} headings={headings} next={next}>
+  <Content />
+</CaseStudy>

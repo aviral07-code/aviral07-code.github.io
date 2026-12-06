@@ -1,0 +1,80 @@
+---
+/* Architecture of the final Risk-Aware system (after the working paper's Fig. 1), drawn in HTML so it reflows. */
+const alloc = [
+  { k: "data", t: "Free market data", d: "yfinance prices · 8 FRED macro series · 20,624 news articles · index history" },
+  { k: "state", t: "308-dim observation", d: "50 stocks × 6 z-scored factors + 8 macro series" },
+  { k: "agent", t: "PPO agent", d: "Ray RLlib · [256, 128] tanh · 2.05M steps" },
+  { k: "guard", t: "Constraints", d: "hard 25% sector cap · monthly rebalance" },
+  { k: "out", t: "Portfolio weights", d: "50 U.S. large-cap stocks" },
+];
+const audit = [
+  { k: "risk", t: "Risk engine", d: "concentration · volatility · CVaR · drawdown · turnover (deterministic)" },
+  { k: "news", t: "Retrieval", d: "FAISS top-5 news chunks · FinBERT sentiment" },
+  { k: "llm", t: "Qwen 2.5 14B", d: "schema-validated verdict with citations" },
+  { k: "check", t: "Fact-checker", d: "tests every claim against the engine" },
+  { k: "ui", t: "Dashboard & audit log", d: "Gradio + Plotly · scheduled pipelines" },
+];
+---
+
+<figure class="arch" data-measure>
+  <div class="lane">
+    <p class="mono lane-h"><span class="sw a"></span>allocation · decides</p>
+    <ol class="flow">
+      {alloc.map((n, i) => (
+        <li class="node" style={`--i:${i}`}>
+          <span class="mono nk">{String(i + 1).padStart(2, "0")}</span>
+          <span class="nt">{n.t}</span>
+          <span class="nd mono">{n.d}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+
+  <div class="seam mono" aria-hidden="true"><span>reads the portfolio · never changes it</span></div>
+
+  <div class="lane">
+    <p class="mono lane-h"><span class="sw b"></span>supervision · explains</p>
+    <ol class="flow">
+      {audit.map((n, i) => (
+        <li class="node b" style={`--i:${i + 5}`}>
+          <span class="mono nk">{String(i + 1).padStart(2, "0")}</span>
+          <span class="nt">{n.t}</span>
+          <span class="nd mono">{n.d}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+
+  <figcaption class="mono cap">
+    Text summary: market data becomes a 308-number snapshot; a PPO agent turns it into weights under a 25% sector cap.
+    A separate supervisor computes risk in code, retrieves news, asks a local LLM to explain, and fact-checks the explanation. It audits only; it never allocates.
+  </figcaption>
+</figure>
+
+<style>
+  .arch { margin: 2rem 0; display: grid; gap: 14px; padding: clamp(18px, 2.6vw, 28px); border: 1px solid var(--line); border-radius: var(--r-lg); background: color-mix(in oklab, var(--surface) 90%, transparent); backdrop-filter: blur(10px); }
+  .lane-h { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .sw { width: 10px; height: 10px; border-radius: 3px; }
+  .sw.a { background: var(--accent); }
+  .sw.b { background: var(--accent-2); }
+  .flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+  .node { position: relative; display: grid; align-content: start; gap: 4px; padding: 12px; border: 1px solid var(--line-strong); border-radius: 10px; background: color-mix(in oklab, var(--bg) 55%, transparent); opacity: 0.25; transform: translateY(6px); }
+  :global(.measured) .node { transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out), border-color 0.5s; transition-delay: calc(var(--i) * 90ms); opacity: 1; transform: none; }
+  .node:not(:last-child)::after { content: "→"; position: absolute; right: -15px; top: 14px; font-size: 0.75rem; color: var(--faint); }
+  .node .nk { font-size: 0.6rem; color: var(--accent); }
+  .node.b .nk { color: var(--accent-2); }
+  .nt { font-size: 0.9rem; font-weight: 600; line-height: 1.25; }
+  .nd { font-size: 0.64rem; line-height: 1.45; color: var(--faint); }
+  .seam { position: relative; text-align: center; font-size: 0.64rem; color: var(--warn); padding: 4px 0; }
+  .seam::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px dashed color-mix(in oklab, var(--warn) 55%, transparent); }
+  .seam span { position: relative; padding: 0 10px; background: var(--surface); }
+  .cap { margin-top: 6px; font-size: 0.68rem; line-height: 1.6; color: var(--faint); }
+
+  @media (max-width: 860px) {
+    .flow { grid-template-columns: 1fr; gap: 10px; }
+    .node { grid-template-columns: 26px 1fr; }
+    .node .nd { grid-column: 2; }
+    .node:not(:last-child)::after { content: "↓"; right: auto; left: 18px; top: auto; bottom: -15px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .node { opacity: 1; transform: none; } }
+</style>

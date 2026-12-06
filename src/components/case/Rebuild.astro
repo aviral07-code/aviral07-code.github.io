@@ -1,0 +1,44 @@
+---
+/* LLM risk supervisor: first version vs rebuild. Text labels on every mark; colour is never the only signal. */
+---
+
+<figure class="rebuild" data-measure>
+  <div class="ver">
+    <p class="mono vh"><span class="label limits">v1</span>the model wrote the numbers</p>
+    <div class="marks" aria-hidden="true">{Array.from({ length: 7 }, (_, i) => <i class="x" style={`--i:${i}`}>✕</i>)}</div>
+    <p class="vt"><b>7 of 7</b> audited verdicts held unverifiable claims, such as <q>Trim NVDA by 6%</q> when NVDA was not held, and it gave the same stance for very different portfolios.</p>
+  </div>
+
+  <div class="arrow mono" aria-hidden="true">→</div>
+
+  <div class="ver">
+    <p class="mono vh"><span class="label verified">v2</span>numbers in code, words in the model</p>
+    <div class="marks" aria-hidden="true">{Array.from({ length: 10 }, (_, i) => <i class="ok" style={`--i:${i + 7}`}>✓</i>)}</div>
+    <p class="vt"><b>10 of 10</b> verdicts clean · <b>3 of 3</b> distinct stances · risk score tracks concentration at <b>r = +0.941</b> · about <b>13 s</b> per verdict.</p>
+  </div>
+
+  <figcaption class="mono fc">Then the fact-checker itself: on a real rollout its false flags went 5/7 → 1/7 → 0/7 while the model's output stayed the same. The bugs were in the checker.</figcaption>
+</figure>
+
+<style>
+  .rebuild { margin: 2rem 0; display: grid; grid-template-columns: 1fr auto 1fr; gap: 20px; align-items: stretch; padding: clamp(18px, 2.6vw, 28px); border: 1px solid var(--line); border-radius: var(--r-lg); background: color-mix(in oklab, var(--surface) 90%, transparent); backdrop-filter: blur(10px); }
+  .ver { display: grid; gap: 12px; align-content: start; }
+  .vh { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; font-size: 0.72rem; color: var(--muted); }
+  .marks { display: flex; flex-wrap: wrap; gap: 5px; }
+  .marks i { display: grid; place-items: center; width: 23px; height: 23px; border-radius: 6px; font-style: normal; font-size: 0.74rem; border: 1px solid var(--line-strong); color: transparent; }
+  :global(.measured) .marks i { animation: mark 0.35s var(--ease-out) forwards; animation-delay: calc(var(--i) * 90ms + 200ms); }
+  .marks .x { --c: var(--warn); }
+  .marks .ok { --c: var(--ok); }
+  @keyframes mark { to { color: var(--c); border-color: var(--c); background: color-mix(in oklab, var(--c) 14%, transparent); } }
+  .vt { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  .vt b { color: var(--text); font-weight: 600; }
+  .arrow { align-self: center; font-size: 1.4rem; color: var(--faint); }
+  .fc { grid-column: 1 / -1; margin: 0; padding-top: 14px; border-top: 1px dashed var(--line); font-size: 0.72rem; line-height: 1.6; color: var(--faint); }
+  @media (max-width: 760px) {
+    .rebuild { grid-template-columns: 1fr; }
+    .arrow { transform: rotate(90deg); justify-self: start; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marks i { color: var(--c); border-color: var(--c); }
+  }
+</style>

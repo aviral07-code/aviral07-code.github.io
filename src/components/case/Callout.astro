@@ -1,0 +1,19 @@
+---
+interface Props { kind?: "limits" | "verified" | "measured"; label?: string }
+const { kind = "measured", label = kind } = Astro.props;
+---
+
+<aside class={`callout ${kind}`}>
+  <span class={`label ${kind}`}>{label}</span>
+  <div class="body"><slot /></div>
+</aside>
+
+<style>
+  .callout { margin: 1.8rem 0; display: grid; gap: 10px; justify-items: start; padding: 18px 20px; border: 1px solid var(--line); border-left-width: 3px; border-radius: var(--r-md); background: color-mix(in oklab, var(--surface) 88%, transparent); backdrop-filter: blur(8px); }
+  .callout.limits { border-left-color: var(--warn); }
+  .callout.verified { border-left-color: var(--ok); }
+  .callout.measured { border-left-color: var(--accent-2); }
+  .body { color: var(--muted); }
+  .body :global(p) { margin: 0; }
+  .body :global(p + p) { margin-top: 0.7em; }
+</style>

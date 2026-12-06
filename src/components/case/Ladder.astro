@@ -1,0 +1,217 @@
+---
+/* The falsification ladder: four honest steps from a too-good Sharpe ratio to the real one.
+   Without JavaScript every step is visible as a list; with it, the reader steps through. */
+const MAX = 6;
+const steps = [
+  {
+    v: 5.72,
+    name: "First backtest",
+    tag: "too good to report",
+    text: "Sharpe 5.72, an 892.96% two-year return and an information ratio of 75.19. Instead of reporting it, I went looking for the defect.",
+  },
+  {
+    v: 0.94,
+    name: "Permutation test",
+    tag: "memorisation",
+    text: "The weights correlated 0.297 with the return being paid out, but only 0.021 with the last return the agent could actually see. It had memorised the answers. A permutation test collapsed the Sharpe from 5.72 to 0.94.",
+  },
+  {
+    v: 1.1,
+    name: "Out of sample",
+    tag: "on the hindsight list",
+    text: "Out of sample on the original 50-stock list the Sharpe was 1.10. Respectable, until I asked how those 50 stocks had been chosen: with hindsight.",
+  },
+  {
+    v: 0.37,
+    name: "Honest universe",
+    tag: "survivorship removed",
+    text: "I rebuilt the universe from the S&P 500 as it stood on Aug 14, 2018: 505 members, 142 since removed. Only 3 of 50 tickers overlapped with the hindsight list, and the Sharpe fell to 0.37. Stock selection alone was worth 10.5 percentage points a year, more than the learning algorithm.",
+  },
+];
+const fmt = (v: number) => v.toFixed(2);
+---
+
+<figure class="ladder panel ticks" data-ladder>
+  <div class="ld-top">
+    <div class="readout">
+      <span class="mono k">Sharpe ratio</span>
+      <output class="num mono" data-ld-num aria-hidden="true">{fmt(steps[0].v)}</output>
+      <span class="mono where" data-ld-where>step 1 of 4 · {steps[0].name.toLowerCase()}</span>
+    </div>
+
+    <div class="chart" aria-hidden="true">
+      {[0, 1, 2, 3, 4, 5, 6].map((g) => <span class="grid mono" style={`--y:${(g / MAX) * 100}%`}>{g}</span>)}
+      <div class="cols">
+        {steps.map((s, i) => (
+          <div class={i === 0 ? "col ghost" : "col"} data-ld-col={i} style={`--h:${(s.v / MAX) * 100}%`}>
+            <span class="bar"><b class="mono">{fmt(s.v)}</b></span>
+            <span class="cap mono">{s.name}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Falsification steps" data-ld-tabs hidden>
+    {steps.map((s, i) => (
+      <button class="tab" type="button" role="tab" id={`ld-tab-${i}`} aria-controls={`ld-panel-${i}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1} data-ld-tab={i}>
+        <span class="mono tv">{fmt(s.v)}</span>
+        <span class="tn">{s.name}</span>
+      </button>
+    ))}
+  </div>
+
+  <ol class="steps">
+    {steps.map((s, i) => (
+      <li class="step" id={`ld-panel-${i}`} data-ld-panel={i}>
+        <p class="mono st"><span class="sv">{fmt(s.v)}</span> step {i + 1} · {s.tag}</p>
+        <h4 class="display sn">{s.name}</h4>
+        <p class="sx">{s.text}</p>
+      </li>
+    ))}
+  </ol>
+
+  <div class="ctrl" data-ld-ctrl hidden>
+    <button class="btn sm" type="button" data-ld-prev>← Back</button>
+    <button class="btn primary sm" type="button" data-ld-next>Next step <span class="arrow">→</span></button>
+  </div>
+
+  <figcaption class="mono fc">Bars drawn to scale. The 5.72 is shown hatched because it was never real.</figcaption>
+</figure>
+
+<script>
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  document.querySelectorAll<HTMLElement>("[data-ladder]").forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>("[data-ld-tab]")];
+    const panels = [...root.querySelectorAll<HTMLElement>("[data-ld-panel]")];
+    const cols = [...root.querySelectorAll<HTMLElement>("[data-ld-col]")];
+    const num = root.querySelector<HTMLElement>("[data-ld-num]")!;
+    const where = root.querySelector<HTMLElement>("[data-ld-where]")!;
+    const prev = root.querySelector<HTMLButtonElement>("[data-ld-prev]")!;
+    const next = root.querySelector<HTMLButtonElement>("[data-ld-next]")!;
+    const values = panels.map((p) => parseFloat(p.querySelector(".sv")!.textContent!));
+    const names = tabs.map((t) => t.querySelector(".tn")!.textContent!.toLowerCase());
+    let cur = 0;
+    let raf = 0;
+
+    root.classList.add("js");
+    panels.forEach((p, k) => { p.setAttribute("role", "tabpanel"); p.setAttribute("aria-labelledby", `ld-tab-${k}`); });
+    root.querySelector(".steps")!.setAttribute("role", "presentation");
+    root.querySelector<HTMLElement>("[data-ld-tabs]")!.hidden = false;
+    root.querySelector<HTMLElement>("[data-ld-ctrl]")!.hidden = false;
+
+    const tween = (from: number, to: number) => {
+      cancelAnimationFrame(raf);
+      if (reduce.matches) { num.textContent = to.toFixed(2); return; }
+      const t0 = performance.now();
+      const step = (t: number) => {
+        const k = Math.min((t - t0) / 700, 1);
+        const e = 1 - Math.pow(1 - k, 3);
+        num.textContent = (from + (to - from) * e).toFixed(2);
+        if (k < 1) raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+    };
+
+    const go = (i: number, focus = false) => {
+      i = Math.max(0, Math.min(tabs.length - 1, i));
+      const from = values[cur];
+      cur = i;
+      tabs.forEach((t, k) => {
+        t.setAttribute("aria-selected", String(k === i));
+        t.tabIndex = k === i ? 0 : -1;
+        t.classList.toggle("past", k < i);
+      });
+      panels.forEach((p, k) => (p.hidden = k !== i));
+      cols.forEach((c, k) => {
+        c.classList.toggle("shown", k <= i);
+        c.classList.toggle("current", k === i);
+      });
+      where.textContent = `step ${i + 1} of ${tabs.length} · ${names[i]}`;
+      root.dataset.step = String(i);
+      tween(from, values[i]);
+      prev.disabled = i === 0;
+      next.innerHTML = i === tabs.length - 1 ? 'Start again <span class="arrow">↺</span>' : 'Next step <span class="arrow">→</span>';
+      if (focus) tabs[i].focus();
+    };
+
+    tabs.forEach((t, k) => {
+      t.addEventListener("click", () => go(k));
+      t.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") { e.preventDefault(); go(cur + 1, true); }
+        if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1, true); }
+        if (e.key === "Home") { e.preventDefault(); go(0, true); }
+        if (e.key === "End") { e.preventDefault(); go(tabs.length - 1, true); }
+      });
+    });
+    prev.addEventListener("click", () => go(cur - 1));
+    next.addEventListener("click", () => go(cur === tabs.length - 1 ? 0 : cur + 1));
+    go(0);
+
+    /* The first bar grows the first time the figure is on screen. */
+    const io = new IntersectionObserver((es) => {
+      if (es.some((e) => e.isIntersecting)) { root.classList.add("seen"); io.disconnect(); }
+    }, { threshold: 0.35 });
+    io.observe(root);
+  });
+</script>
+
+<style>
+  .ladder { margin: 2.2rem 0; display: grid; gap: 22px; padding: clamp(20px, 3vw, 32px); background: color-mix(in oklab, var(--surface) 90%, transparent); backdrop-filter: blur(10px); }
+  .ld-top { display: grid; grid-template-columns: minmax(150px, 0.6fr) minmax(0, 1.4fr); gap: 26px; align-items: end; }
+  .readout { display: grid; gap: 6px; align-content: end; }
+  .k { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
+  .num { font-size: clamp(3rem, 2rem + 4vw, 4.8rem); line-height: 1; letter-spacing: -0.05em; font-weight: 500; color: var(--text); }
+  .ladder[data-step="0"] .num { color: var(--warn); text-decoration: line-through; text-decoration-thickness: 3px; text-decoration-color: color-mix(in oklab, var(--warn) 70%, transparent); }
+  .where { font-size: 0.74rem; color: var(--muted); }
+
+  .chart { position: relative; height: 230px; margin-left: 22px; border-bottom: 1px solid var(--line-strong); }
+  .grid { position: absolute; left: -22px; right: 0; bottom: var(--y); height: 0; border-top: 1px dashed color-mix(in oklab, var(--line) 80%, transparent); font-size: 0.6rem; color: var(--faint); line-height: 0; }
+  .grid:first-child { border-top: 0; }
+  .cols { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; padding: 0 8px; }
+  .col { position: relative; display: flex; align-items: flex-end; }
+  .bar { position: relative; width: 100%; height: var(--h); min-height: 6px; border-radius: 6px 6px 0 0; background: linear-gradient(to top, color-mix(in oklab, var(--accent-deep) 75%, transparent), var(--accent)); transform-origin: bottom; transition: transform 0.9s var(--ease-out), opacity 0.4s, filter 0.4s; }
+  .col.ghost .bar { background: repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in oklab, var(--warn) 32%, transparent) 6px 7px); border: 1px dashed var(--warn); border-bottom: 0; }
+  .bar b { position: absolute; bottom: calc(100% + 6px); left: 0; font-size: 0.86rem; font-weight: 500; }
+  .col.ghost .bar b { color: var(--warn); text-decoration: line-through; }
+  .cap { position: absolute; top: calc(100% + 8px); left: 8px; right: 0; font-size: 0.62rem; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* stepping mode */
+  .ladder:global(.js) .col .bar { transform: scaleY(0); opacity: 0; }
+  .ladder:global(.js.seen) .col:global(.shown) .bar { transform: none; opacity: 0.38; filter: saturate(0.6); }
+  .ladder:global(.js.seen) .col:global(.current) .bar { opacity: 1; filter: none; }
+  .ladder:global(.js) .col.ghost:global(.shown) .bar { opacity: 0.9; }
+
+  .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 18px; }
+  .tab { display: grid; gap: 2px; justify-items: start; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-sm); background: transparent; color: var(--muted); font: inherit; text-align: left; cursor: pointer; transition: border-color 0.25s, background-color 0.25s, color 0.25s; }
+  .tab:hover { border-color: var(--line-strong); color: var(--text); }
+  .tab[aria-selected="true"] { border-color: var(--accent); color: var(--text); background: color-mix(in oklab, var(--accent) 10%, transparent); }
+  .tab:global(.past) .tv { text-decoration: line-through; text-decoration-color: var(--faint); }
+  .tv { font-size: 0.92rem; font-weight: 500; }
+  .tn { font-size: 0.76rem; }
+
+  .steps { list-style: none; display: grid; gap: 18px; padding: 0; margin: 0; }
+  .step { display: grid; gap: 6px; }
+  .ladder:global(.js) .step { animation: stepin 0.45s var(--ease-out); }
+  @keyframes stepin { from { opacity: 0; transform: translateY(6px); } }
+  .st { font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent); margin: 0; }
+  .sv { color: var(--text); margin-right: 6px; }
+  .sn { font-size: var(--step-2); margin: 0; }
+  .sx { color: var(--muted); margin: 0; max-width: 66ch; }
+
+  .ctrl { display: flex; gap: 10px; }
+  .btn.sm { min-height: 42px; padding: 0 18px; font-size: 0.82rem; }
+  .btn[disabled] { opacity: 0.4; cursor: default; }
+  .fc { font-size: 0.68rem; color: var(--faint); }
+
+  @media (max-width: 720px) {
+    .ld-top { grid-template-columns: 1fr; }
+    .chart { height: 180px; }
+    .tabs { grid-template-columns: 1fr 1fr; }
+    .cap { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bar { transition: none; }
+    .ladder:global(.js) .step { animation: none; }
+  }
+</style>
