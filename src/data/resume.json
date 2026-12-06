@@ -1,0 +1,117 @@
+{
+  "_note": "One-page resume. Every claim comes from the Master Portfolio Guide (Dec 6, 2026) and the Oct 27, 2026 master resume facts. No phone number, no 'peer-reviewed', no DQN/TensorFlow/PostgreSQL. Regenerate the PDF with: npm run build && node scripts/resume-pdf.mjs",
+  "headline": "AI & Software Engineer",
+  "authLine": "Authorized to work in the U.S. now (F-1 OPT, EAD in hand) · STEM OPT eligible · open to relocation",
+  "summary": "AI and software engineer building LLM agents, RAG and reinforcement-learning systems that hold up under measurement. M.S. Computer Science, University of Kentucky (May 2026); before that, C#/.NET software for clinical diagnostic devices.",
+  "experience": [
+    {
+      "title": "Release of Information Specialist",
+      "org": "Valerion Health (contract, remote)",
+      "dates": "Nov 2026 – present",
+      "bullets": [
+        "Process medical-record requests for hospital clients under HIPAA and CMS rules: validate authorizations before any PHI is released, abstract records into structured fields to a 99.99% quality standard, and work a Jira queue end to end."
+      ]
+    },
+    {
+      "title": "Student Engineering Technician",
+      "org": "University of Kentucky, Dept. of Horticulture",
+      "dates": "Feb 2026 – May 2026",
+      "bullets": [
+        "Replaced proprietary controller software with an open-source Python suite (Modbus ASCII over RS-485) that runs ramp-and-soak profiles on up to 10 PID controllers, with CSV logging, crash-safe auto-resume and a hardware mock for testing.",
+        "Automated data parsing and QA/QC across 45+ sensors and controllers in 3 research systems, holding temperature error within 1 °C; wrote a DTA tool that reports LT50 across 26 sample channels.",
+        "Coordinated daily progress for a 5-person interdisciplinary undergraduate team; co-author of an ASABE manuscript in preparation."
+      ]
+    },
+    {
+      "title": "Student Worker (RAG Application Developer)",
+      "org": "University of Kentucky, RAG assistant for UK Libraries",
+      "dates": "Sep 2024 – Jan 2025",
+      "bullets": [
+        "Built the Gradio web app for the Libraries' RAG assistant: LlamaIndex + FAISS retrieval with BGE embeddings and a grounded GPT-4o-mini prompt that declines when the documents lack the answer; deployed for multi-user access."
+      ]
+    },
+    {
+      "title": "Software Engineer, R&D",
+      "org": "Recorders & Medicare Systems, India",
+      "dates": "Jul 2022 – Jun 2023",
+      "bullets": [
+        "Built C#/.NET desktop software (WPF/XAML, MVVM) for EEG, ECG, X-ray and blood-pressure devices.",
+        "Engineered a service-oriented architecture for multi-VM deployment; designed SQL Server and MongoDB schemas for device data that reduced query latency."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "Computer-Use Agent for Legacy Web Apps",
+      "when": "Sep 2026",
+      "stack": "Python · Playwright · Gemini · FastAPI · Pydantic",
+      "bullets": [
+        "An LLM learns a back-office task once in a live browser (about 9 model calls); a typed, versioned capability then replays it deterministically with 0. Locator ladder, an approval gate before unattended writes, live human takeover and PII redaction; 133 tests."
+      ]
+    },
+    {
+      "title": "Risk-Aware AI Portfolio Manager",
+      "when": "M.S. project · Jan – Aug 2026",
+      "stack": "Ray RLlib (PPO) · FAISS · FinBERT · Qwen 2.5 14B",
+      "bullets": [
+        "PPO allocator for 50 stocks with a CVaR-shaped reward and a hard 25% sector cap. Traced a 5.72 backtest Sharpe to memorisation (0.94 after a permutation test) and survivorship bias (0.37). Sealed 507-day test: Sharpe 1.48 vs 1.43 equal-weight and 1.34 S&P 500, with the gap reported as not significant.",
+        "Rebuilt the LLM risk supervisor so code computes and the model explains: unverifiable claims in 7 of 7 verdicts became 10 of 10 clean."
+      ]
+    },
+    {
+      "title": "Voice-First AI Agent for macOS",
+      "when": "Aug 2026",
+      "stack": "Python · asyncio · FastAPI · Swift · faster-whisper",
+      "bullets": [
+        "54 tools, on-device speech at 14.6× real time, a privacy router, every shell command in a macOS kernel sandbox and a hash-chained audit ledger; 14/14 sandbox escapes and 17/17 shell attacks blocked; 324 tests."
+      ]
+    },
+    {
+      "title": "Event-Driven AWS Pipeline",
+      "when": "May 2026",
+      "stack": "TypeScript · React · AWS CDK",
+      "bullets": [
+        "Presigned S3 uploads; a DynamoDB Streams event launches an EC2 worker that processes the file and terminates itself. 100% infrastructure as code."
+      ]
+    }
+  ],
+  "moreProjects": "Also: Knative autoscaling study on a 3-node Kubernetes cluster I built (3 policies, 9 services), a Sun RPC file server in C, fake-news detection (fine-tuned BERT vs TF-IDF baselines, 40,000+ posts), a LinUCB bandit study and a PySide6 driver-confidence UI.",
+  "skills": [
+    {
+      "name": "AI & ML",
+      "items": "LLM agents and tool calling, agent guardrails, RAG (LlamaIndex, FAISS), LLM evaluation and fact-checking, reinforcement learning (PPO: Ray RLlib, Stable-Baselines3), contextual bandits, statistical testing, NLP (BERT, FinBERT), PyTorch, Transformers, scikit-learn, faster-whisper"
+    },
+    {
+      "name": "Languages",
+      "items": "Python, C#, C, TypeScript/JavaScript, SQL (T-SQL), Bash, C++, HTML/CSS"
+    },
+    {
+      "name": "Backend & cloud",
+      "items": "FastAPI, Pydantic, AWS (CDK, Lambda, S3, DynamoDB, EC2), Kubernetes, Knative, Docker, Sun RPC, React, Gradio, Plotly"
+    },
+    {
+      "name": "Data & hardware",
+      "items": "pytest, pandas, NumPy, SciPy, SQL Server, MongoDB, Modbus/RS-485, PID control, HIPAA/PHI handling, Git, Jira"
+    }
+  ],
+  "education": [
+    {
+      "degree": "M.S., Computer Science",
+      "school": "University of Kentucky",
+      "place": "Lexington, KY",
+      "dates": "May 2026"
+    },
+    {
+      "degree": "B.Tech, Electronics & Computer Engineering",
+      "school": "Thapar Institute of Engineering & Technology",
+      "place": "Patiala, India",
+      "dates": "2022"
+    }
+  ],
+  "certificate": {
+    "name": "IBM RAG and Agentic AI Professional Certificate",
+    "issuer": "IBM · Coursera",
+    "date": "Aug 2026",
+    "detail": "10 courses incl. LangChain, LangGraph, CrewAI, AutoGen and MCP"
+  }
+}

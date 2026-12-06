@@ -1,0 +1,150 @@
+---
+import Base from "../layouts/Base.astro";
+import { profile } from "../data";
+import resume from "../data/resume.json";
+
+const strip = (u: string) => u.replace(/^https?:\/\/(www\.)?/, "");
+---
+
+<Base
+  title="Resume — Aviral Garg"
+  description="One-page resume of Aviral Garg, AI and software engineer: LLM agents, RAG and reinforcement learning. M.S. Computer Science, University of Kentucky."
+  bodyClass="resume-page"
+>
+  <div class="screen wrap no-print">
+    <p class="eyebrow">resume</p>
+    <div class="bar">
+      <h1 class="display h">One page, <em class="grad-text">every line checkable.</em></h1>
+      <div class="acts">
+        <a class="btn primary" href={profile.resume} download="Aviral_Garg_Resume.pdf" data-magnetic data-goatcounter-click="resume-pdf-page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+          Download PDF
+        </a>
+        <button class="btn" type="button" onclick="window.print()">Print</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sheet-wrap wrap">
+    <article class="sheet" aria-label="Resume">
+      <header class="top">
+        <div>
+          <h2 class="name">{profile.name}</h2>
+          <p class="role">{resume.headline}</p>
+        </div>
+        <ul class="contact">
+          <li>{profile.location} · <a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+          <li><a href={profile.linkedin}>{strip(profile.linkedin)}</a> · <a href={profile.github}>{strip(profile.github)}</a> · <a href={profile.site}>{strip(profile.site)}</a></li>
+        </ul>
+      </header>
+      <p class="auth">{resume.authLine}</p>
+      <p class="summary">{resume.summary}</p>
+
+      <section>
+        <h3>Experience</h3>
+        {resume.experience.map((r) => (
+          <div class="item">
+            <p class="row"><span><b>{r.title}</b> · {r.org}</span><span class="d">{r.dates}</span></p>
+            <ul>{r.bullets.map((b) => <li>{b}</li>)}</ul>
+          </div>
+        ))}
+      </section>
+
+      <section>
+        <h3>Projects</h3>
+        {resume.projects.map((p) => (
+          <div class="item">
+            <p class="row"><span><b>{p.title}</b> <span class="stack">· {p.stack}</span></span><span class="d">{p.when}</span></p>
+            <ul>{p.bullets.map((b) => <li>{b}</li>)}</ul>
+          </div>
+        ))}
+        <p class="more">{resume.moreProjects} Write-ups and code: <a href={`${profile.site}/#work`}>{strip(profile.site)}</a></p>
+      </section>
+
+      <section>
+        <h3>Skills</h3>
+        <dl class="skills">
+          {resume.skills.map((s) => (<div><dt>{s.name}</dt><dd>{s.items}</dd></div>))}
+        </dl>
+      </section>
+
+      <section>
+        <h3>Education &amp; certificate</h3>
+        {resume.education.map((e) => (
+          <p class="row edu"><span><b>{e.degree}</b> · {e.school}, {e.place}</span><span class="d">{e.dates}</span></p>
+        ))}
+        <p class="row edu"><span><b>{resume.certificate.name}</b> · {resume.certificate.issuer} <span class="stack">· {resume.certificate.detail}</span></span><span class="d">{resume.certificate.date}</span></p>
+      </section>
+    </article>
+  </div>
+</Base>
+
+<style>
+  .screen { padding-top: calc(var(--nav-h) + clamp(40px, 6vw, 72px)); display: grid; gap: 14px; }
+  .bar { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px; }
+  .h { font-size: var(--step-4); line-height: 1; letter-spacing: -0.02em; }
+  .h em { font-style: italic; }
+  .acts { display: flex; gap: 10px; }
+  .sheet-wrap { padding-top: 32px; padding-bottom: clamp(72px, 9vw, 120px); }
+
+  /* The sheet is paper in both themes. */
+  .sheet {
+    --ink: #17141f;
+    --ink-2: #4b4458;
+    --ink-3: #6e6680;
+    --rule: #ded8e4;
+    --acc: #ad2b4d;
+    max-width: 8.5in;
+    margin: 0 auto;
+    padding: 0.45in 0.55in 0.4in;
+    background: #fffdfa;
+    color: var(--ink);
+    border-radius: 6px;
+    box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(0, 0, 0, 0.06);
+    font-family: var(--font-body);
+    font-size: 8.7pt;
+    line-height: 1.3;
+  }
+  .sheet a { color: inherit; text-decoration: none; }
+  .sheet b { font-weight: 650; color: var(--ink); }
+  .top { display: flex; justify-content: space-between; align-items: end; gap: 16px; padding-bottom: 7px; border-bottom: 2px solid var(--acc); }
+  .name { font-family: var(--font-display); font-weight: 400; font-size: 26pt; line-height: 0.95; letter-spacing: -0.01em; margin: 0; }
+  .role { margin: 3px 0 0; font-family: var(--font-mono); font-size: 8pt; letter-spacing: 0.06em; text-transform: uppercase; color: var(--acc); }
+  .contact { list-style: none; margin: 0; padding: 0; text-align: right; font-size: 8.2pt; color: var(--ink-2); line-height: 1.45; }
+  .auth { margin: 6px 0 0; font-family: var(--font-mono); font-size: 7.4pt; color: var(--ink-2); }
+  .summary { margin: 6px 0 0; color: var(--ink-2); }
+  section { margin-top: 8px; }
+  h3 { margin: 0 0 4px; padding-bottom: 2px; border-bottom: 1px solid var(--rule); font-family: var(--font-mono); font-weight: 500; font-size: 7.8pt; letter-spacing: 0.1em; text-transform: uppercase; color: var(--acc); }
+  .item { margin-top: 4px; break-inside: avoid; }
+  .row { display: flex; justify-content: space-between; gap: 12px; margin: 0; }
+  .d { flex: none; font-family: var(--font-mono); font-size: 7.6pt; color: var(--ink-3); padding-top: 1px; }
+  .meta { margin: 0; font-size: 8pt; color: var(--ink-3); }
+  .stack { font-size: 8pt; color: var(--ink-3); }
+  .item ul { margin: 2px 0 0; padding-left: 13px; display: grid; gap: 1px; color: var(--ink-2); }
+  .item li::marker { color: var(--acc); }
+  .more { margin: 5px 0 0; font-size: 8.3pt; color: var(--ink-2); }
+  .more a { color: var(--acc); }
+  .skills { margin: 0; display: grid; gap: 2px; }
+  .skills div { display: grid; grid-template-columns: 1.3in 1fr; gap: 8px; }
+  .skills dt { font-weight: 650; }
+  .skills dd { margin: 0; color: var(--ink-2); }
+  .edu { margin-top: 2px; }
+  .edu span:first-child { color: var(--ink-2); }
+
+  @media (max-width: 760px) {
+    .sheet { padding: 24px 20px; font-size: 10pt; border-radius: 4px; }
+    .top { flex-direction: column; align-items: start; }
+    .contact { text-align: left; }
+    .row { flex-direction: column; gap: 0; }
+    .skills div { grid-template-columns: 1fr; gap: 0; }
+  }
+
+  @media print {
+    @page { size: Letter; margin: 0; }
+    :global(html), :global(body) { background: #fffdfa !important; }
+    :global(body.resume-page) > :global(*:not(main)) { display: none !important; }
+    .screen { display: none !important; }
+    .sheet-wrap { padding: 0 !important; max-width: none !important; }
+    .sheet { box-shadow: none; border-radius: 0; max-width: none; width: 8.5in; min-height: 11in; }
+  }
+</style>
