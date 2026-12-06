@@ -1,6 +1,5 @@
 ---
 import { profile } from "../data";
-const path = Astro.url.pathname;
 const links = [
   { href: "/#work", label: "work" },
   { href: "/#experience", label: "experience" },
@@ -11,8 +10,9 @@ const links = [
 
 <header class="nav" data-nav>
   <div class="nav-inner">
-    <a href="/" class="logo mono" aria-label="Aviral Garg, home">
-      <span class="logo-path">~/</span><span class="logo-ag">ag</span>
+    <a href="/" class="logo mono">
+      <span class="logo-path" aria-hidden="true">~/</span><span class="logo-ag" aria-hidden="true">ag</span>
+      <span class="sr-only">Aviral Garg, home</span>
     </a>
 
     <nav class="links" aria-label="Primary">
@@ -20,7 +20,7 @@ const links = [
     </nav>
 
     <div class="right">
-      <div class="status mono" aria-label="Local time and availability">
+      <div class="status mono">
         <span class="status-dot" aria-hidden="true"></span>
         <span class="status-text">
           <span data-clock>--:--</span> <span class="status-sep">·</span> {profile.locationShort}
@@ -31,9 +31,10 @@ const links = [
         </span>
       </div>
 
-      <button class="icon-btn" data-term-open aria-label="Open command terminal (press ⌘K or backtick)">
+      <button class="icon-btn" data-term-open aria-keyshortcuts="Meta+K Control+K">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 4 4-4 4"/><path d="M12 17h7"/></svg>
-        <kbd class="mono kbd" data-kbd>⌘K</kbd>
+        <span class="sr-only">Open command terminal</span>
+        <kbd class="mono kbd" data-kbd aria-hidden="true">⌘K</kbd>
       </button>
 
       <button class="icon-btn theme-btn" data-theme-toggle aria-label="Switch colour theme">

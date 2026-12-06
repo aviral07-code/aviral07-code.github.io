@@ -232,12 +232,14 @@ function init(root: HTMLElement, data: Data) {
     } else if (e.key === "Enter") {
       e.preventDefault();
       run(input.value);
-    } else if (e.key === "Tab") {
-      e.preventDefault();
+    } else if (e.key === "Tab" && !e.shiftKey) {
       const v = input.value.trim().toLowerCase();
       const cmd = Object.keys(commands).find((k) => k.startsWith(v) && v);
-      if (cmd) input.value = cmd + " ";
-      else if (matches[cursor]?.id) input.value = "open " + matches[cursor].id;
+      const hit = matches[cursor]?.id;
+      if (!cmd && !hit) return; // nothing to complete: Tab moves focus, handled below
+      e.preventDefault();
+      e.stopPropagation();
+      input.value = cmd ? cmd + " " : "open " + hit;
       renderSuggest();
     } else if (e.key === "Escape") {
       e.preventDefault();
@@ -245,11 +247,15 @@ function init(root: HTMLElement, data: Data) {
     }
   });
 
-  // Keep focus inside the dialog
+  // Keep focus inside the dialog: Tab cycles through the input, the output and the close button
   root.addEventListener("keydown", (e) => {
-    if (e.key !== "Tab" || e.target === input) return;
+    if (e.key !== "Tab" || e.defaultPrevented) return;
+    const items = [...root.querySelectorAll<HTMLElement>('input, button, [tabindex="0"]')].filter((el) => el.offsetParent !== null);
+    if (!items.length) return;
     e.preventDefault();
-    input.focus();
+    const i = items.indexOf(document.activeElement as HTMLElement);
+    const next = e.shiftKey ? (i <= 0 ? items.length - 1 : i - 1) : (i + 1) % items.length;
+    items[next].focus();
   });
 
   root.querySelectorAll("[data-term-close]").forEach((el) => el.addEventListener("click", close));

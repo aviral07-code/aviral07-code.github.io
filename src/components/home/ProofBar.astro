@@ -123,7 +123,10 @@ const [zero, dots, strike, pods] = profile.proof;
     50% { background: color-mix(in oklab, var(--accent) 75%, transparent); border-color: var(--accent); }
   }
 
-  :global(.no-js) .now, :global(html:not(.js)) .now { opacity: 1; transform: none; }
+  /* Without JavaScript, show every final state */
+  :global(.no-js) .now { opacity: 1; transform: none; }
+  :global(.no-js) .was::after { transform: scaleX(1); }
+  :global(.no-js) .dots i { background: var(--ok); border-color: var(--ok); }
 
   @media (max-width: 1000px) {
     .proof { grid-template-columns: repeat(2, 1fr); }

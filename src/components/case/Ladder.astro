@@ -61,15 +61,15 @@ const fmt = (v: number) => v.toFixed(2);
     ))}
   </div>
 
-  <ol class="steps">
+  <div class="steps">
     {steps.map((s, i) => (
-      <li class="step" id={`ld-panel-${i}`} data-ld-panel={i}>
+      <div class="step" id={`ld-panel-${i}`} data-ld-panel={i}>
         <p class="mono st"><span class="sv">{fmt(s.v)}</span> step {i + 1} · {s.tag}</p>
         <h4 class="display sn">{s.name}</h4>
         <p class="sx">{s.text}</p>
-      </li>
+      </div>
     ))}
-  </ol>
+  </div>
 
   <div class="ctrl" data-ld-ctrl hidden>
     <button class="btn sm" type="button" data-ld-prev>← Back</button>
@@ -96,7 +96,6 @@ const fmt = (v: number) => v.toFixed(2);
 
     root.classList.add("js");
     panels.forEach((p, k) => { p.setAttribute("role", "tabpanel"); p.setAttribute("aria-labelledby", `ld-tab-${k}`); });
-    root.querySelector(".steps")!.setAttribute("role", "presentation");
     root.querySelector<HTMLElement>("[data-ld-tabs]")!.hidden = false;
     root.querySelector<HTMLElement>("[data-ld-ctrl]")!.hidden = false;
 
@@ -190,7 +189,7 @@ const fmt = (v: number) => v.toFixed(2);
   .tv { font-size: 0.92rem; font-weight: 500; }
   .tn { font-size: 0.76rem; }
 
-  .steps { list-style: none; display: grid; gap: 18px; padding: 0; margin: 0; }
+  .steps { display: grid; gap: 18px; }
   .step { display: grid; gap: 6px; }
   .ladder:global(.js) .step { animation: stepin 0.45s var(--ease-out); }
   @keyframes stepin { from { opacity: 0; transform: translateY(6px); } }

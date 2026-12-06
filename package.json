@@ -8,7 +8,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "resume:pdf": "node scripts/resume-pdf.mjs",
+    "og": "node scripts/og-image.mjs"
   },
   "engines": {
     "node": ">=22.23.4"
@@ -20,5 +22,9 @@
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@fontsource/instrument-serif": "^5.3.1",
     "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
   }
 }

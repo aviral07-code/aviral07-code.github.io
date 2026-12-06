@@ -1,0 +1,158 @@
+---
+import Base from "../layouts/Base.astro";
+import SignalCanvas from "../components/SignalCanvas.astro";
+import { projects, profile } from "../data";
+import { getCollection } from "astro:content";
+
+const built = new Set((await getCollection("work")).map((e) => e.id));
+
+/* Everything a lost visitor might have meant. Matched against the URL in the browser. */
+const routes = [
+  { href: "/", label: "Home", keys: "home index start top" },
+  { href: "/#work", label: "Selected work", keys: "work projects portfolio case studies" },
+  { href: "/#experience", label: "Experience", keys: "experience jobs career work history roles" },
+  { href: "/#skills", label: "Skills", keys: "skills stack tech tools" },
+  { href: "/#certificate", label: "Certificate", keys: "certificate certification ibm coursera certs" },
+  { href: "/#about", label: "About", keys: "about bio me story education" },
+  { href: "/#contact", label: "Contact", keys: "contact email hire message reach" },
+  { href: "/resume", label: "Resume", keys: "resume cv curriculum vitae pdf" },
+  ...projects.map((p) => ({
+    href: built.has(p.id) ? `/work/${p.id}` : `/#p-${p.id}`,
+    label: p.title,
+    keys: `${p.id.replace(/-/g, " ")} ${p.title.toLowerCase()}`,
+  })),
+];
+const quick = [
+  { href: "/#work", label: "Selected work" },
+  ...[...built].map((id) => ({ href: `/work/${id}`, label: projects.find((p) => p.id === id)?.title ?? id })),
+  { href: "/resume", label: "Resume" },
+  { href: "/#contact", label: "Contact" },
+];
+---
+
+<Base title="Signal lost — Aviral Garg" description="This page doesn't exist. Here's what does." noindex>
+  <SignalCanvas />
+  <section class="lost wrap" data-signal="hero" aria-labelledby="lost-title">
+    <p class="eyebrow"><span class="idx">404</span> no signal</p>
+    <p class="code mono" aria-hidden="true" data-scramble>404</p>
+    <h1 id="lost-title" class="display title">This page is <em class="grad-text">just noise.</em></h1>
+    <p class="lead">Nothing I built lives at this address. It may have moved when I rebuilt the site.</p>
+    <p class="req mono"><span class="k-in">requested</span><code class="path" data-path>unknown path</code></p>
+
+    <!-- Fixed-height slot: filling it in never pushes the page around. -->
+    <div class="guess" data-guess>
+      <span class="mono k">closest match</span>
+      <p class="none mono" data-guess-none>no close match · try a place below</p>
+      <a class="btn primary" data-guess-link href="/" data-magnetic hidden>
+        <span data-guess-label>Home</span> <span class="arrow">→</span>
+      </a>
+    </div>
+
+    <nav class="quick" aria-label="Places that exist">
+      <p class="mono k">places that exist</p>
+      <ul>
+        {quick.map((q) => (
+          <li><a class="row" href={q.href}><span>{q.label}</span><span class="mono go" aria-hidden="true">{q.href}</span></a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <p class="hint mono">
+      or <button class="term" type="button" data-term-open>press <kbd>`</kbd></button> and type <code>ls</code> ·
+      <a class="link" href={`mailto:${profile.email}?subject=${encodeURIComponent("Broken link on your site")}`}>report a broken link</a>
+    </p>
+
+    <p class="readout mono" aria-hidden="true">SNR 0.00 dB · <span data-tries>0</span> routes searched</p>
+  </section>
+
+  <script type="application/json" id="routes-data" set:html={JSON.stringify(routes)} />
+</Base>
+
+<script>
+  type Route = { href: string; label: string; keys: string };
+  const routes: Route[] = JSON.parse(document.getElementById("routes-data")?.textContent || "[]");
+  const raw = decodeURIComponent(location.pathname + location.hash).replace(/\/+$/, "") || "/";
+
+  const pathEl = document.querySelector<HTMLElement>("[data-path]");
+  if (pathEl) pathEl.textContent = raw;
+
+  /* Dice similarity on letter pairs: tolerant of typos, order and separators. */
+  const norm = (s: string) => s.toLowerCase().replace(/\.html?$/, "").replace(/[^a-z0-9]+/g, " ").trim();
+  const pairs = (s: string) => {
+    const out = new Map<string, number>();
+    for (const w of s.split(" ")) for (let i = 0; i < w.length - 1; i++) { const p = w.slice(i, i + 2); out.set(p, (out.get(p) ?? 0) + 1); }
+    return out;
+  };
+  const dice = (a: string, b: string) => {
+    const A = pairs(a), B = pairs(b);
+    let inter = 0, total = 0;
+    A.forEach((n, k) => { inter += Math.min(n, B.get(k) ?? 0); total += n; });
+    B.forEach((n) => (total += n));
+    return total ? (2 * inter) / total : 0;
+  };
+  /* Words like "projects" or "html" say nothing about which page was meant. */
+  const generic = new Set(["work", "works", "project", "projects", "portfolio", "page", "pages", "html", "htm", "index", "www"]);
+  const all = norm(raw).split(" ").filter(Boolean);
+  const words = all.filter((w) => !generic.has(w));
+  const q = (words.length ? words : all).join(" ");
+  let best: Route | null = null, bestScore = 0;
+  if (q) {
+    for (const r of routes) {
+      const keys = norm(r.keys);
+      const keyWords = keys.split(" ");
+      const exact = q.split(" ").some((w) => w.length >= 2 && keyWords.includes(w)) ? 0.3 : 0;
+      const s = dice(q, keys) + exact;
+      if (s > bestScore) { bestScore = s; best = r; }
+    }
+  }
+  const tries = document.querySelector<HTMLElement>("[data-tries]");
+  if (tries) tries.textContent = String(routes.length);
+  if (best && bestScore > 0.32) {
+    const link = document.querySelector<HTMLAnchorElement>("[data-guess-link]")!;
+    link.href = best.href;
+    link.querySelector<HTMLElement>("[data-guess-label]")!.textContent = best.label;
+    link.hidden = false;
+    document.querySelector<HTMLElement>("[data-guess-none]")!.hidden = true;
+  }
+
+  /* The 404 resolves out of noise, once. */
+  const el = document.querySelector<HTMLElement>("[data-scramble]");
+  if (el && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const target = "404", glyphs = "#%&*+=?/\\<>~01";
+    const t0 = performance.now();
+    const tick = (t: number) => {
+      const k = (t - t0) / 1100;
+      el.textContent = [...target].map((c, i) => (k > 0.35 + i * 0.22 ? c : glyphs[(Math.random() * glyphs.length) | 0])).join("");
+      if (k < 1.2) requestAnimationFrame(tick);
+      else el.textContent = target;
+    };
+    requestAnimationFrame(tick);
+  }
+</script>
+
+<style>
+  .lost { min-height: 100vh; display: grid; align-content: center; gap: 22px; padding-top: calc(var(--nav-h) + 48px); padding-bottom: 80px; max-width: var(--max); }
+  .lost > * { max-width: 640px; }
+  .code { font-size: clamp(5rem, 3rem + 10vw, 11rem); line-height: 0.85; letter-spacing: -0.06em; font-weight: 500; color: transparent; -webkit-text-stroke: 1px color-mix(in oklab, var(--accent) 70%, transparent); margin: 6px 0 -6px; }
+  .title { font-size: var(--step-4); line-height: 1; letter-spacing: -0.02em; }
+  .title em { font-style: italic; }
+  .req { display: flex; align-items: center; gap: 10px; min-width: 0; font-size: 0.8rem; }
+  .k-in { flex: none; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
+  .path { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 3px 8px; border: 1px solid var(--line-strong); border-radius: 6px; background: color-mix(in oklab, var(--surface) 80%, transparent); color: var(--text); }
+  .k { display: block; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); margin-bottom: 10px; }
+  .guess { margin-top: 6px; min-height: 84px; }
+  .guess [hidden] { display: none; }
+  .none { display: flex; align-items: center; min-height: 48px; margin: 0; font-size: 0.8rem; color: var(--muted); }
+  .quick ul { list-style: none; border-top: 1px solid var(--line); }
+  .quick li { border-bottom: 1px solid var(--line); }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 13px 6px; transition: background-color 0.25s, padding 0.3s var(--ease-out); background: color-mix(in oklab, var(--bg) 50%, transparent); }
+  .row:hover { background: color-mix(in oklab, var(--surface) 85%, transparent); padding-left: 14px; }
+  .row:hover span:first-child { color: var(--accent); }
+  .go { flex: none; font-size: 0.75rem; color: var(--faint); }
+  @media (max-width: 560px) { .go { display: none; } }
+  .hint { font-size: 0.8rem; color: var(--muted); }
+  .hint code { padding: 1px 6px; border: 1px solid var(--line); border-radius: 5px; color: var(--text); }
+  .term { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; }
+  .term kbd { padding: 0 5px; border: 1px solid var(--line-strong); border-radius: 4px; }
+  .readout { font-size: 0.75rem; color: var(--faint); }
+</style>

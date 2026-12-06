@@ -94,7 +94,7 @@ if (menuBtn && menu) {
     menu.hidden = !open;
     root.style.overflow = open ? "hidden" : "";
   };
-  menuBtn.addEventListener("click", () => set(menu.hidden));
+  menuBtn.addEventListener("click", () => set(Boolean(menu.hidden)));
   menu.querySelectorAll("[data-menu-link]").forEach((a) => a.addEventListener("click", () => set(false)));
   addEventListener("keydown", (e) => { if (e.key === "Escape" && !menu.hidden) set(false); });
 }

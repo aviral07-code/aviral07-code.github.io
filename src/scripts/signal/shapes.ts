@@ -217,10 +217,21 @@ async function monogram(n: number, r: Rand): Promise<Float32Array> {
   return out;
 }
 
+/** Give the main thread back between chunks of work so input never waits on the particle setup. */
+export const pause = () =>
+  new Promise<void>((done) => {
+    const s = (globalThis as { scheduler?: { yield?: () => Promise<void> } }).scheduler;
+    if (s?.yield) s.yield().then(done);
+    else setTimeout(done, 0);
+  });
+
 export async function buildShapes(n: number): Promise<Float32Array[]> {
   const r = mulberry32(20260806);
-  const list = [noise(n, r), network(n, r), bars(n, r), pods(n, r), await monogram(n, r)];
-  list.forEach((s) => shuffle(s, n, r));
+  const list: Float32Array[] = [];
+  /* Same order of random draws as building them in one go, so the shapes are unchanged. */
+  for (const make of [noise, network, bars, pods]) { list.push(make(n, r)); await pause(); }
+  list.push(await monogram(n, r));
+  for (const s of list) { await pause(); shuffle(s, n, r); }
   return list;
 }
 

@@ -2,7 +2,7 @@
    Noise that the cursor stirs → an agent network → the falsification ladder → ten pods on a Modbus ring → the "ag" monogram.
    Plain WebGL2, one draw call, no libraries. */
 
-import { buildShapes, buildSeeds, SHAPE, SHAPE_COUNT } from "./shapes";
+import { buildShapes, buildSeeds, pause, SHAPE, SHAPE_COUNT } from "./shapes";
 
 type Layout = { x: number; y: number; scale: number; alpha: number; noise: number; spin: number; tilt: number; face: number; mouse: number };
 type Preset = { shape: number; wide: Layout; narrow: Layout };
@@ -142,8 +142,18 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const smooth = (e0: number, e1: number, x: number) => { const t = Math.min(Math.max((x - e0) / (e1 - e0), 0), 1); return t * t * (3 - 2 * t); };
 
 export async function startSignal(canvas: HTMLCanvasElement) {
-  const gl = canvas.getContext("webgl2", { antialias: false, alpha: true, premultipliedAlpha: true, powerPreference: "high-performance" });
+  /* Without a real GPU the browser renders WebGL on the CPU and copies every frame back for compositing:
+     a full-screen particle field then costs more than it gives, so those visitors keep the static glow.
+     Add ?webgl to the URL to force it on anyway (useful for testing). */
+  const force = new URLSearchParams(location.search).has("webgl");
+  const gl = canvas.getContext("webgl2", { antialias: false, alpha: true, premultipliedAlpha: true, powerPreference: "high-performance", failIfMajorPerformanceCaveat: !force });
   if (!gl) return null;
+  const info = gl.getExtension("WEBGL_debug_renderer_info");
+  const renderer = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : "";
+  if (!force && /swiftshader|llvmpipe|softpipe|software|basic render/i.test(renderer)) {
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return null;
+  }
 
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const narrowMQ = matchMedia("(max-width: 900px)");
@@ -153,20 +163,30 @@ export async function startSignal(canvas: HTMLCanvasElement) {
   if (mem <= 2) N = 6000;
 
   const [shapes, seeds] = [await buildShapes(N), buildSeeds(N)];
+  await pause();
 
+  /* Compile off the main thread where the browser allows it: asking for status straight away would block until the driver finishes. */
   const compile = (type: number, src: string) => {
     const s = gl.createShader(type)!;
     gl.shaderSource(s, src);
     gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s) || "shader");
     return s;
   };
   const prog = gl.createProgram()!;
-  gl.attachShader(prog, compile(gl.VERTEX_SHADER, VERT));
-  gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FRAG));
+  const vs = compile(gl.VERTEX_SHADER, VERT);
+  const fs = compile(gl.FRAGMENT_SHADER, FRAG);
+  gl.attachShader(prog, vs);
+  gl.attachShader(prog, fs);
   gl.linkProgram(prog);
-  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog) || "link");
+  const parallel = gl.getExtension("KHR_parallel_shader_compile");
+  if (parallel) {
+    while (!gl.getProgramParameter(prog, parallel.COMPLETION_STATUS_KHR)) await new Promise((r) => setTimeout(r, 16));
+  }
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+    throw new Error(gl.getShaderInfoLog(vs) || gl.getShaderInfoLog(fs) || gl.getProgramInfoLog(prog) || "link");
+  }
   gl.useProgram(prog);
+  await pause();
 
   const vao = gl.createVertexArray();
   gl.bindVertexArray(vao);
@@ -197,7 +217,6 @@ export async function startSignal(canvas: HTMLCanvasElement) {
     gl.enable(gl.BLEND);
     if (p.light) gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     else gl.blendFunc(gl.ONE, gl.ONE);
-    dirty = true;
   };
 
   /* ---------- size ---------- */
@@ -212,7 +231,6 @@ export async function startSignal(canvas: HTMLCanvasElement) {
     gl.uniform1f(U.uAspect, W / H);
     gl.uniform1f(U.uSize, narrowMQ.matches ? 2.1 : 2.4);
     measure();
-    dirty = true;
   };
 
   /* ---------- scroll stages ---------- */
@@ -245,7 +263,7 @@ export async function startSignal(canvas: HTMLCanvasElement) {
   let sCur = stageTarget();
   let rotY = 0.6, tiltX = 0.15, tiltY = 0;
   let last = performance.now(), time = 0, intro = 0;
-  let running = false, raf = 0, dirty = true;
+  let running = false, raf = 0;
   let frames = 0, slow = 0, drawN = N;
 
   const frame = (now: number) => {
@@ -304,7 +322,6 @@ export async function startSignal(canvas: HTMLCanvasElement) {
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.drawArrays(gl.POINTS, 0, drawN);
-    dirty = false;
 
     // quiet performance guard: halve the points if the device struggles
     if (frames < 120 && !still) {
@@ -322,7 +339,7 @@ export async function startSignal(canvas: HTMLCanvasElement) {
 
   resize();
   setTheme();
-  addEventListener("resize", resize, { passive: true });
+  addEventListener("resize", () => { resize(); kick(); }, { passive: true });
   addEventListener("scroll", () => { if (reduce.matches) kick(); }, { passive: true });
   addEventListener("pointermove", onMove, { passive: true });
   document.addEventListener("pointerleave", onLeave);

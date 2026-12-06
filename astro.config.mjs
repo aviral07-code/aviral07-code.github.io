@@ -7,6 +7,6 @@ export default defineConfig({
   site: "https://aviral07-code.github.io",
   integrations: [mdx(), sitemap({ filter: (page) => !page.includes("/404") })],
   prefetch: { prefetchAll: true, defaultStrategy: "hover" },
-  build: { inlineStylesheets: "auto" },
+  build: { inlineStylesheets: "always" },
   devToolbar: { enabled: false },
 });

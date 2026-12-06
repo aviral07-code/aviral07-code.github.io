@@ -52,7 +52,7 @@ const termData = {
       <span id="term-title">aviral@portfolio: ~</span>
       <button class="term-x" data-term-close aria-label="Close terminal">esc</button>
     </div>
-    <div class="term-body mono" id="term-log" aria-live="polite"></div>
+    <div class="term-body mono" id="term-log" tabindex="0" aria-live="polite"></div>
     <div class="term-input-row mono">
       <label for="term-input" class="prompt"><span class="p-user">aviral</span><span class="p-at">@</span><span class="p-host">portfolio</span> <span class="p-path">~</span> <span class="p-sign">$</span></label>
       <input id="term-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type help, or search projects…" role="combobox" aria-expanded="false" aria-controls="term-suggest" aria-autocomplete="list" />
@@ -124,11 +124,12 @@ const termData = {
   .term-body:empty + .term-input-row { border-top: 0; }
   .prompt { flex: none; font-size: 0.82rem; }
   .p-user { color: #e8627f; }
-  .p-at, .p-sign { color: #6d6582; }
+  .p-at, .p-sign { color: #948aa8; }
   .p-host { color: #9fb0ff; }
   .p-path { color: #7fd1b0; }
   #term-input { flex: 1; min-width: 0; background: none; border: 0; outline: none; font-size: 0.9rem; color: #fff; caret-color: #e8627f; }
-  #term-input::placeholder { color: #5c5571; }
+  #term-input::placeholder { color: #8a809c; }
+  .term-input-row:focus-within { background: rgba(232, 98, 127, 0.06); box-shadow: inset 2px 0 0 #e8627f; }
   .term-suggest { list-style: none; max-height: 280px; overflow-y: auto; padding: 0 8px 8px; }
   .term-suggest:empty { display: none; }
   .term-suggest :global(li) {
@@ -139,10 +140,10 @@ const termData = {
     color: #c9c2d6;
     cursor: pointer;
   }
-  .term-suggest :global(li .h) { color: #6d6582; font-size: 0.72rem; }
+  .term-suggest :global(li .h) { color: #948aa8; font-size: 0.72rem; }
   .term-suggest :global(li[aria-selected="true"]) { background: #1b1828; color: #fff; }
   .term-suggest :global(li[aria-selected="true"] .h) { color: #e8627f; }
-  .term-foot { display: flex; gap: 16px; flex-wrap: wrap; padding: 9px 16px; border-top: 1px solid #1a1729; font-size: 0.68rem; color: #6d6582; }
+  .term-foot { display: flex; gap: 16px; flex-wrap: wrap; padding: 9px 16px; border-top: 1px solid #1a1729; font-size: 0.68rem; color: #948aa8; }
   .term-foot kbd { padding: 0 4px; margin-right: 3px; border: 1px solid #2c2741; border-radius: 4px; font-family: inherit; }
   @keyframes fade { from { opacity: 0; } }
   @keyframes pop { from { opacity: 0; transform: translateY(-10px) scale(0.985); } }

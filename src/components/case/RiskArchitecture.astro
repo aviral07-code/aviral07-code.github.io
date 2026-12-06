@@ -58,11 +58,13 @@ const audit = [
   .sw.a { background: var(--accent); }
   .sw.b { background: var(--accent-2); }
   .flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
-  .node { position: relative; display: grid; align-content: start; gap: 4px; padding: 12px; border: 1px solid var(--line-strong); border-radius: 10px; background: color-mix(in oklab, var(--bg) 55%, transparent); opacity: 0.25; transform: translateY(6px); }
-  :global(.measured) .node { transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out), border-color 0.5s; transition-delay: calc(var(--i) * 90ms); opacity: 1; transform: none; }
+  /* Text stays fully legible before the reveal; only position, border and the step number light up in sequence. */
+  .node { position: relative; display: grid; align-content: start; gap: 4px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: color-mix(in oklab, var(--bg) 55%, transparent); transform: translateY(6px); }
+  :global(.measured) .node { transition: transform 0.5s var(--ease-out), border-color 0.5s; transition-delay: calc(var(--i) * 90ms); transform: none; border-color: var(--line-strong); }
   .node:not(:last-child)::after { content: "→"; position: absolute; right: -15px; top: 14px; font-size: 0.75rem; color: var(--faint); }
-  .node .nk { font-size: 0.6rem; color: var(--accent); }
-  .node.b .nk { color: var(--accent-2); }
+  .node .nk { font-size: 0.6rem; color: var(--muted); transition: color 0.5s; transition-delay: calc(var(--i) * 90ms); }
+  :global(.measured) .node .nk { color: var(--accent); }
+  :global(.measured) .node.b .nk { color: var(--accent-2); }
   .nt { font-size: 0.9rem; font-weight: 600; line-height: 1.25; }
   .nd { font-size: 0.64rem; line-height: 1.45; color: var(--faint); }
   .seam { position: relative; text-align: center; font-size: 0.64rem; color: var(--warn); padding: 4px 0; }
@@ -76,5 +78,8 @@ const audit = [
     .node .nd { grid-column: 2; }
     .node:not(:last-child)::after { content: "↓"; right: auto; left: 18px; top: auto; bottom: -15px; }
   }
-  @media (prefers-reduced-motion: reduce) { .node { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .node { transform: none; } }
+  :global(.no-js) .node { transform: none; border-color: var(--line-strong); }
+  :global(.no-js) .node .nk { color: var(--accent); }
+  :global(.no-js) .node.b .nk { color: var(--accent-2); }
 </style>

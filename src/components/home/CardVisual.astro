@@ -98,6 +98,11 @@ const voiceChain = ["mic", "wake word", "STT", "privacy router", "model", "polic
   .shield p { font-size: 0.72rem; color: var(--muted); }
   .shield b { color: var(--ok); }
 
+  /* Without JavaScript, show every final state */
+  :global(.no-js) .bar { transform: none; }
+  :global(.no-js) .call { background: var(--accent); }
+  :global(.no-js) .grid i { background: var(--ok); border-color: var(--ok); }
+
   @media (max-width: 520px) {
     .cua .row { grid-template-columns: 72px minmax(0, 1fr) auto; gap: 10px; }
     .count { min-width: 0; }

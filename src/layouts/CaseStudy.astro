@@ -3,6 +3,8 @@ import Base from "./Base.astro";
 import SignalCanvas from "../components/SignalCanvas.astro";
 import type { MarkdownHeading } from "astro";
 import type { CollectionEntry } from "astro:content";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 
 interface Props {
   entry: CollectionEntry<"work">;
@@ -12,9 +14,11 @@ interface Props {
 const { entry, headings, next } = Astro.props;
 const d = entry.data;
 const toc = headings.filter((h) => h.depth === 2);
+/* Share card from scripts/og-image.mjs; falls back to the home card until one is rendered. */
+const ogCard = existsSync(join(process.cwd(), "public/assets/og", `${entry.id}.jpg`)) ? `/assets/og/${entry.id}.jpg` : undefined;
 ---
 
-<Base title={d.seoTitle} description={d.description} type="article" bodyClass="case">
+<Base title={d.seoTitle} description={d.description} image={ogCard} imageAlt={`${d.title}: case study by Aviral Garg`} type="article" bodyClass="case">
   <SignalCanvas />
   <div class="progress" aria-hidden="true"><span data-progress></span></div>
 

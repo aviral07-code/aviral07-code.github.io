@@ -14,11 +14,21 @@ interface Props {
   title: string;
   description: string;
   image?: string;
+  imageAlt?: string;
   type?: "website" | "article";
   bodyClass?: string;
+  noindex?: boolean;
 }
 
-const { title, description, image = "/assets/profile.webp", type = "website", bodyClass = "" } = Astro.props;
+const {
+  title,
+  description,
+  image = "/assets/og/home.jpg",
+  imageAlt = `${profile.name}, ${profile.role}: ${profile.headline}`,
+  type = "website",
+  bodyClass = "",
+  noindex = false,
+} = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(image, Astro.site).href;
 
@@ -56,7 +66,7 @@ const personLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta name="author" content={profile.name} />
     <meta name="color-scheme" content="dark light" />
     <meta name="theme-color" content="#090a12" media="(prefers-color-scheme: dark)" />
@@ -68,10 +78,14 @@ const personLd = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={imageAlt} />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
